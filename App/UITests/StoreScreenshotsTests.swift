@@ -51,4 +51,33 @@ final class StoreScreenshotsTests: XCTestCase {
     func test06Bookings() { _ = launch(tab: "bookings"); save("06-bookings") }
     func test07Profile() { _ = launch(tab: "profile"); save("07-profile") }
     func test08Studio() { _ = launch(role: "provider", tab: "home"); save("08-studio") }
+    func test09Category() { _ = launch(url: "munyati://c/makeup"); save("09-category") }
+    func test10BookingDetail() {
+        let app = launch(tab: "bookings")
+        sleep(4)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.32)).tap()
+        save("10-booking-detail", wait: 5)
+    }
+    func test11Plans() { _ = launch(role: "provider", url: "munyati://plans"); save("11-plans", wait: 6) }
+    func test12ProviderBookings() { _ = launch(role: "provider", tab: "bookings"); save("12-provider-bookings", wait: 6) }
+
+    /// Signed out: the intro slides, then the role choice.
+    private func launchSignedOut(seenIntro: Bool) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["UITEST_MOCK_BACKEND"] = "1"
+        app.launchEnvironment["UITEST_NO_PUSH"] = "1"
+        app.launchArguments += ["-AppleLanguages", "(\(lang))", "-AppleLocale", lang == "ar" ? "ar_SA" : "en_US",
+                                "-auth.onboardingSeen", seenIntro ? "YES" : "NO"]
+        app.launch()
+        return app
+    }
+    func test14Slides() {
+        let app = launchSignedOut(seenIntro: false)
+        save("14-slide-1", wait: 4)
+        for n in 2...3 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.93)).tap()
+            save("14-slide-\(n)", wait: 2)
+        }
+    }
+    func test15Landing() { _ = launchSignedOut(seenIntro: true); save("15-landing", wait: 4) }
 }

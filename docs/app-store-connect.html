@@ -1,0 +1,263 @@
+<title>Munyati App Store Connect</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap">
+<style>
+/* Layout: one reading column; each App Store Connect page is a section, each field a row with a copy button. */
+:root{
+  --bg:#FAF6EE; --surface:#FFFFFF; --fg:#2A1219; --muted:#6F5A60; --line:#EADFD0;
+  --accent:#8A0D3A; --accent-soft:#F4E6EA; --gold:#B8944A;
+  --yes:#1F6B45; --yes-bg:#E3F2E9; --warn:#8A5A00; --warn-bg:#FBF0D9; --no:#6F5A60; --no-bg:#EFE9E4;
+  --sans:"IBM Plex Sans Arabic",-apple-system,"SF Arabic","Geeza Pro",system-ui,sans-serif;
+  --display:"Amiri","Geeza Pro",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A0D11; --surface:#24141A; --fg:#F4ECE6; --muted:#BFAAB0; --line:#3B252D;
+  --accent:#E07AA0; --accent-soft:#3A1A26; --gold:#DFC389;
+  --yes:#7ED3A4; --yes-bg:#173326; --warn:#F2C76B; --warn-bg:#3A2D12; --no:#BFAAB0; --no-bg:#2E2226; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A0D11; --surface:#24141A; --fg:#F4ECE6; --muted:#BFAAB0; --line:#3B252D;
+  --accent:#E07AA0; --accent-soft:#3A1A26; --gold:#DFC389;
+  --yes:#7ED3A4; --yes-bg:#173326; --warn:#F2C76B; --warn-bg:#3A2D12; --no:#BFAAB0; --no-bg:#2E2226; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding-block:40px 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header .brand{font:700 44px/1 var(--display);color:var(--accent)}
+header h1{font-size:22px;margin:10px 0 6px;text-wrap:balance}
+header p{color:var(--muted);margin:0;max-width:65ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav a{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+section{padding-top:36px}
+h2{font-size:19px;margin:0 0 4px;color:var(--accent)}
+.where{color:var(--muted);font-size:13px;margin:0 0 14px}
+.field{display:grid;grid-template-columns:180px 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.field>*{min-width:0}
+.label{font-weight:600;font-size:13.5px}
+.label small{display:block;font-weight:400;color:var(--muted)}
+.val{display:flex;flex-direction:column;gap:8px}
+.copybox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 44px 10px 12px;white-space:pre-wrap;word-break:break-word}
+.copybox[dir=ltr]{text-align:left}
+.copybox.mono{font:13px/1.55 var(--mono)}
+.copy{position:absolute;top:6px;inset-inline-end:6px;font:500 12px var(--sans);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.copy.done{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note{color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:1px 8px;border-radius:999px;margin-inline-end:6px}
+.yes{background:var(--yes-bg);color:var(--yes)} .warn{background:var(--warn-bg);color:var(--warn)} .no{background:var(--no-bg);color:var(--no)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+.todo{background:var(--warn-bg);border-radius:8px;padding:12px 14px}
+.todo ol{margin:6px 0 0;padding-inline-start:20px}
+@media (max-width:620px){.field{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap" dir="ltr">
+<header>
+  <div class="brand">منيتي</div>
+  <h1>Munyati: everything for App Store Connect</h1>
+  <p>Each section matches a page in App Store Connect, in the order you fill them. Press <b>Copy</b> next to a field and paste it in. Arabic is the primary language; add English as a second localization.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#info">App Information</a><a href="#version">Version page</a><a href="#review">App Review</a>
+  <a href="#privacy">App Privacy</a><a href="#a11y">Accessibility</a><a href="#age">Age Rating</a>
+  <a href="#pricing">Pricing &amp; other</a><a href="#todo">Still to do</a>
+</nav>
+
+<section id="info">
+  <h2>App Information</h2>
+  <p class="where">General → App Information</p>
+  <div class="field"><div class="label">Name (ar)<small>30 characters max</small></div><div class="val"><div class="copybox" dir="rtl">منيتي - Munyati</div></div></div>
+  <div class="field"><div class="label">Name (en)</div><div class="val"><div class="copybox">Munyati - منيتي</div></div></div>
+  <div class="field"><div class="label">Subtitle (ar)<small>30 max</small></div><div class="val"><div class="copybox" dir="rtl">كل تجهيزات العروس في مكان واحد</div></div></div>
+  <div class="field"><div class="label">Subtitle (en)</div><div class="val"><div class="copybox">Wedding services in one place</div></div></div>
+  <div class="field"><div class="label">Primary language</div><div class="val"><div class="copybox">Arabic</div></div></div>
+  <div class="field"><div class="label">Bundle ID</div><div class="val"><div class="copybox mono">co.munyati.app</div></div></div>
+  <div class="field"><div class="label">Category</div><div class="val"><div class="copybox">Primary: Lifestyle · Secondary: Shopping</div></div></div>
+  <div class="field"><div class="label">Content Rights</div><div class="val"><div class="note"><b>Yes</b>, the app shows third-party content (providers' photos and videos, brides' reviews, Apple Maps). Tick that you have the rights: providers agree to the provider terms when they upload.</div></div></div>
+  <div class="field"><div class="label">Privacy Policy URL</div><div class="val"><div class="copybox mono">https://munyati.co/privacy</div></div></div>
+</section>
+
+<section id="version">
+  <h2>Version page (1.0)</h2>
+  <p class="where">iOS App → 1.0 Prepare for Submission. Fill it once in Arabic, then switch the language menu at the top right to English.</p>
+
+  <div class="field"><div class="label">Promotional text (ar)<small>170 max, editable any time</small></div><div class="val"><div class="copybox" dir="rtl">احجزي خبيرة المكياج والمصوّرة والقاعة وكل تجهيزات زفافك من مقدّمات خدمة موثّقات في الدمام والخبر والقطيف، ضمن ميزانيتك.</div></div></div>
+  <div class="field"><div class="label">Promotional text (en)</div><div class="val"><div class="copybox">Book makeup artists, photographers, venues and more from verified providers in Dammam, Khobar and Qatif, within your budget.</div></div></div>
+
+  <div class="field"><div class="label">Description (ar)<small>4000 max</small></div><div class="val"><div class="copybox" dir="rtl">منيتي هو المكان الذي تجهّزين منه يوم زفافك بكل هدوء.
+
+اكتشفي مقدّمات خدمة موثّقات في مدينتك: خبيرات المكياج، المصوّرات، قاعات الأفراح، نقش الحناء وغيرها. شاهدي صور وفيديوهات أعمالهن، والأسعار الكاملة، وتقييمات العرائس قبلك.
+
+• حدّدي ميزانيتك وموعد زفافك، ونرتّب لك الخدمات المناسبة ونخصم كل حجز تلقائياً.
+• اطلبي الحجز في الموعد الذي يناسبك، وتصلك موافقة مقدّمة الخدمة أو موعد بديل.
+• ادفعي مباشرة لمقدّمة الخدمة بالتحويل البنكي أو المحفظة، وارفعي الإيصال من التطبيق.
+• تابعي كل حجوزاتك في مكان واحد، مع إشعارات في كل خطوة.
+• قيّمي تجربتك بعد الزفاف وساعدي العرائس من بعدك.
+• تصفّحي الخريطة لتجدي الأقرب إليك.
+
+لمقدّمات الخدمة: اعرضي خدماتك وصورك وفيديوهاتك، واستقبلي طلبات الحجز، ونظّمي أوقات عملك، وتابعي أداءك. أول شهرين مجاناً.
+
+منيتي منصة تربط العرائس بمقدّمات الخدمة؛ الدفع يتم مباشرة بين الطرفين.</div></div></div>
+
+  <div class="field"><div class="label">Description (en)</div><div class="val"><div class="copybox">Munyati is where you plan your wedding day, calmly.
+
+Discover verified providers in your city: makeup artists, female photographers, wedding halls, henna artists and more. See their photos and videos, full prices and reviews from brides before you.
+
+• Set your budget and wedding date; we show services that fit and deduct each booking automatically.
+• Request a booking at the time that suits you; the provider approves or proposes another time.
+• Pay the provider directly by bank transfer or wallet and upload the receipt in the app.
+• Follow all your bookings in one place, with a notification at every step.
+• Review your experience after the wedding and help the brides after you.
+• Browse the map to find providers near you.
+
+For providers: list your services with photos and videos, receive booking requests, set your working hours and follow your performance. The first two months are free.
+
+Munyati connects brides with service providers; payment is made directly between them.</div></div></div>
+
+  <div class="field"><div class="label">Keywords (ar)<small>100 max, commas, no spaces</small></div><div class="val"><div class="copybox mono" dir="rtl">زفاف,عروس,مكياج,مصورة,قاعات,حناء,تجهيزات,حجز,عرس,كوافير,فساتين,الدمام,الخبر,القطيف,ميزانية</div></div></div>
+  <div class="field"><div class="label">Keywords (en)</div><div class="val"><div class="copybox mono">wedding,bride,makeup,photographer,venue,henna,bridal,salon,booking,dammam,khobar,qatif,budget</div></div></div>
+  <div class="field"><div class="label">Support URL</div><div class="val"><div class="copybox mono">https://munyati.co/support</div></div></div>
+  <div class="field"><div class="label">Marketing URL</div><div class="val"><div class="copybox mono">https://munyati.co</div></div></div>
+  <div class="field"><div class="label">Copyright</div><div class="val"><div class="copybox">© 2026 [your company's legal name]</div><div class="note">Use the name on the commercial registration (CR).</div></div></div>
+  <div class="field"><div class="label">Version</div><div class="val"><div class="copybox mono">1.0.0</div></div></div>
+  <div class="field"><div class="label">What's New</div><div class="val"><div class="note">Not shown for the first version. Leave it empty.</div></div></div>
+  <div class="field"><div class="label">Screenshots</div><div class="val"><div class="note">6.3" iPhone: <code>design/store/ios/final/iphone-6.3-1179x2556/</code>. iPhone Duo (optional for now): <code>duo-outer-1398x2034/</code>. Header and search images: <code>header-search/</code>. Upload <code>ar-*</code> under Arabic and <code>en-*</code> under English.</div></div></div>
+  <div class="field"><div class="label">App Store version release</div><div class="val"><div class="note"><b>Manually release this version</b>, so you choose the launch day after approval.</div></div></div>
+</section>
+
+<section id="review">
+  <h2>App Review Information</h2>
+  <p class="where">Bottom of the version page</p>
+  <div class="field"><div class="label">Sign-in required</div><div class="val"><div class="note"><b>Yes.</b> Sign-in is by phone number and SMS code, so there is no password. Put the bride demo number in <b>User name</b> and its fixed code in <b>Password</b>, and list the other two in the notes.</div></div></div>
+  <div class="field"><div class="label">Contact</div><div class="val"><div class="note">Your name, phone (+966…) and email. Apple calls this number if something blocks the review.</div></div></div>
+  <div class="field"><div class="label">Notes</div><div class="val"><div class="copybox">Munyati is a marketplace for wedding services in Saudi Arabia (makeup, photography, venues, henna). Brides pay providers directly (bank transfer or wallet) for services performed in person at the wedding, outside the app (guideline 3.1.3(e)). The app only records the receipt the bride uploads, and the provider confirms it. No money passes through the app for bookings.
+
+Demo accounts (sign-in is by phone number + SMS code; these numbers accept a fixed code):
+- Bride: [+9665XXXXXXX1], code [XXXXXX]: has bookings in several states.
+- Subscribed provider: [+9665XXXXXXX2], code [XXXXXX]: services, bookings, insights.
+- New provider: [+9665XXXXXXX3], code [XXXXXX]: the join flow and the demo booking.
+
+Provider plans: [Tap hosted checkout or In-App Purchase, see "Still to do"].
+Users can report and block any content or user; reports are reviewed within 24 hours.
+Account deletion: Profile → Delete account (also https://munyati.co/delete-account).</div><div class="note">Replace every [bracket] before you submit.</div></div></div>
+</section>
+
+<section id="privacy">
+  <h2>App Privacy</h2>
+  <p class="where">General → App Privacy → Get Started. These answers must match the privacy policy on munyati.co.</p>
+  <div class="field"><div class="label">Do you collect data?</div><div class="val"><div class="note"><b>Yes, we collect data from this app.</b></div></div></div>
+  <div class="field"><div class="label">Tracking</div><div class="val"><div class="note"><b>No</b> for every data type. No ads, no IDFA, no data brokers, so no App Tracking Transparency prompt.</div></div></div>
+  <div class="field"><div class="label">Data types</div><div class="val">
+    <div class="note">Tick these. For each one answer: <b>linked to the user: Yes</b> · <b>used for tracking: No</b> · purposes as listed.</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Apple data type</th><th>What it is in Munyati</th><th>Purposes</th></tr></thead>
+      <tbody>
+        <tr><td>Contact Info → Name</td><td>Display name; provider business name</td><td>App Functionality</td></tr>
+        <tr><td>Contact Info → Phone Number</td><td>Sign-in and booking contact</td><td>App Functionality</td></tr>
+        <tr><td>Location → Coarse Location</td><td>Chosen cities</td><td>App Functionality</td></tr>
+        <tr><td>Location → Precise Location</td><td>A provider's business pin on the map</td><td>App Functionality</td></tr>
+        <tr><td>Financial Info → Other Financial Info</td><td>Providers' payout details (IBAN, wallet); payment receipts</td><td>App Functionality</td></tr>
+        <tr><td>Purchases → Purchase History</td><td>Bookings and provider plan payments</td><td>App Functionality</td></tr>
+        <tr><td>User Content → Photos or Videos</td><td>Service photos and videos, review photos, receipts</td><td>App Functionality</td></tr>
+        <tr><td>User Content → Customer Support</td><td>Support tickets</td><td>App Functionality</td></tr>
+        <tr><td>User Content → Other User Content</td><td>Reviews and replies, booking notes, reports</td><td>App Functionality</td></tr>
+        <tr><td>Identifiers → User ID</td><td>Account ID (also on crash reports)</td><td>App Functionality, Analytics</td></tr>
+        <tr><td>Usage Data → Product Interaction</td><td>Screens viewed and key actions (Firebase Analytics)</td><td>Analytics</td></tr>
+        <tr><td>Diagnostics → Crash Data</td><td>Crashlytics</td><td>App Functionality</td></tr>
+        <tr><td>Diagnostics → Other Diagnostic Data</td><td>Handled errors</td><td>App Functionality</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">Do <b>not</b> tick Payment Info: card details for provider plans are typed on Tap's hosted page and never reach Munyati.</div>
+  </div></div>
+</section>
+
+<section id="a11y">
+  <h2>Accessibility</h2>
+  <p class="where">General → App Accessibility (Accessibility Nutrition Labels) → iPhone</p>
+  <div class="note" style="margin-bottom:12px">Apple asks you to claim a feature only if people can do the app's <b>common tasks</b> with it: browse services, request a booking, upload a receipt, and sign up as a provider. These answers come from the code. Before you claim the ones marked “test first”, do those four tasks once with that setting turned on, on a real iPhone.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Feature</th><th>Answer</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Dark Interface</td><td><span class="tag yes">Yes</span></td><td>Every colour has a dark version and there's a Light / Dark / System setting in Profile.</td></tr>
+      <tr><td>Larger Text</td><td><span class="tag yes">Yes</span><span class="tag warn">test first</span></td><td>Every font follows Dynamic Type, and the home, details and sign-in screens adjust their layout at large sizes. Check at the largest Accessibility size.</td></tr>
+      <tr><td>Reduced Motion</td><td><span class="tag yes">Yes</span></td><td>Animations are turned off when Reduce Motion is on.</td></tr>
+      <tr><td>Differentiate Without Color Alone</td><td><span class="tag yes">Yes</span></td><td>Booking states are written as text chips ("Awaiting payment", "Confirmed"), not shown by colour alone.</td></tr>
+      <tr><td>VoiceOver</td><td><span class="tag yes">Yes</span><span class="tag warn">test first</span></td><td>Buttons and icons have spoken labels and decorations are hidden from VoiceOver. Do the four tasks with VoiceOver on.</td></tr>
+      <tr><td>Voice Control</td><td><span class="tag yes">Yes</span><span class="tag warn">test first</span></td><td>Uses the same labels as VoiceOver. Try "Tap Request booking" and similar commands.</td></tr>
+      <tr><td>Sufficient Contrast</td><td><span class="tag warn">test first</span></td><td>Burgundy on ivory is high contrast, and gold is never used for small text. Check the Bookings and Studio screens with Accessibility Inspector before claiming.</td></tr>
+      <tr><td>Captions</td><td><span class="tag no">No</span></td><td>Providers' videos have no captions.</td></tr>
+      <tr><td>Audio Descriptions</td><td><span class="tag no">No</span></td><td>Providers' videos have no audio description.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="field" style="margin-top:12px"><div class="label">Accessibility URL<small>optional</small></div><div class="val"><div class="note">Leave empty for now.</div></div></div>
+</section>
+
+<section id="age">
+  <h2>Age Rating</h2>
+  <p class="where">General → App Information → Age Rating → Edit</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Parental controls / Age assurance</td><td>No</td></tr>
+      <tr><td>Unrestricted web access</td><td>No</td></tr>
+      <tr><td>User-generated content</td><td><b>Yes</b>: reviews with photos, provider photos and videos. Reporting and blocking are in the app.</td></tr>
+      <tr><td>Messaging and chat</td><td>No (there is no chat between users; booking notes and review replies are not conversations)</td></tr>
+      <tr><td>Advertising</td><td>No</td></tr>
+      <tr><td>Profanity, horror, mature or suggestive themes</td><td>None</td></tr>
+      <tr><td>Alcohol, tobacco or drug use or references</td><td>None</td></tr>
+      <tr><td>Medical or treatment information / health or wellness topics</td><td>None</td></tr>
+      <tr><td>Sexual content or nudity</td><td>None</td></tr>
+      <tr><td>Violence (cartoon, realistic, graphic) / guns</td><td>None</td></tr>
+      <tr><td>Gambling, simulated gambling, contests, loot boxes</td><td>None</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note" style="margin-top:10px">Apple calculates the rating from these answers. Don't override it.</div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing, availability and other questions</h2>
+  <div class="field"><div class="label">Price</div><div class="val"><div class="note"><b>Free</b> (USD 0 tier).</div></div></div>
+  <div class="field"><div class="label">Availability</div><div class="val"><div class="note"><b>Saudi Arabia only</b> fits the service area (Dammam, Khobar, Qatif). It also means you can skip the EU trader (DSA) declaration. Add countries later if you expand.</div></div></div>
+  <div class="field"><div class="label">Encryption (Export compliance)</div><div class="val"><div class="note">Already answered in the build: <code>ITSAppUsesNonExemptEncryption = NO</code> (HTTPS only). App Store Connect won't ask again.</div></div></div>
+  <div class="field"><div class="label">Sign in with Apple</div><div class="val"><div class="note">Not required: the app signs in with a phone number only, with no Google, Facebook or other third-party sign-in.</div></div></div>
+  <div class="field"><div class="label">Permission prompts</div><div class="val"><div class="note">Camera (receipt photo), Photos (receipts, service media), Location when in use (map). Written in Arabic and English in the app.</div></div></div>
+  <div class="field"><div class="label">Account deletion URL</div><div class="val"><div class="copybox mono">https://munyati.co/delete-account</div></div></div>
+  <div class="field"><div class="label">Contact email</div><div class="val"><div class="copybox mono">contact@munyati.co</div></div></div>
+</section>
+
+<section id="todo">
+  <h2>Still to do before you press Submit</h2>
+  <div class="todo">
+    <ol>
+      <li><b>Decide Tap vs In-App Purchase</b> for provider plans. Selling plans through Tap inside an iOS app is the biggest rejection risk (guideline 3.1.1). Whatever you choose, describe it in the Review notes.</li>
+      <li>Set the three demo phone numbers and the fixed code on the backend, then fill the brackets in the Review notes.</li>
+      <li>Open munyati.co/privacy, /support and /delete-account in a browser and check they load and match the answers above.</li>
+      <li>Fill the copyright line with the company's legal name.</li>
+      <li>Do the four common tasks with VoiceOver, the largest text size and Voice Control before you claim those accessibility features.</li>
+      <li>Retake the service, provider and studio screenshots once real providers have photos and are approved.</li>
+    </ol>
+  </div>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('.copybox').forEach(function(box){
+  var b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copy';
+  b.setAttribute('aria-label','Copy this field');
+  b.addEventListener('click',function(){
+    var text=box.firstChild.nodeValue!=null?Array.from(box.childNodes).filter(function(n){return n!==b}).map(function(n){return n.textContent}).join(''):box.textContent;
+    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(box.firstChild||box);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press ⌘C'}
+    try{navigator.clipboard.writeText(text.trim()).then(ok,fallback)}catch(e){fallback()}
+  });
+  box.appendChild(b);
+});
+</script>
