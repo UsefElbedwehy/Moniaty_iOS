@@ -6,7 +6,7 @@ import { i18n } from "@/lib/i18n";
 import { saveDress, renewDress, deleteDress, saveDressNotice } from "./actions";
 
 type Dress = { id: string; kind: string; image_url: string; price: number; contact_phone: string; starts_on: string; is_active: boolean };
-type Notice = { price?: number; days?: number; phone?: string | null };
+type Notice = { show?: boolean; price?: number; days?: number; phone?: string | null };
 
 const KINDS = ["wedding", "jalwa", "evening"] as const;
 
@@ -87,6 +87,10 @@ export default async function Dresses({ searchParams }: { searchParams: Promise<
         <p className="muted small">{t(
           "يظهر في أعلى القسم: «اعرضي فستانك للإيجار بـ ٢٠ ريال لمدة شهر» مع زر للتواصل على هذا الرقم (واتساب أو اتصال). اتركي الرقم فارغاً لإخفاء الإعلان.",
           "Shows at the top of the section: “List your dress for rent for SAR 20 a month”, with a button to contact this number (WhatsApp or call). Leave the number empty to hide the notice.")}</p>
+        <label className="check"><input type="checkbox" name="show" defaultChecked={notice.show ?? false} /> {t("إظهار الإعلان في التطبيقات", "Show the notice in the apps")}</label>
+        <p className="muted small">{t(
+          "متوقف حالياً لأن منيتي مجانية: الإعلان يعرض رسوماً مقابل الإدراج. قبل تفعيله أخبري مراجعة متجر آبل وحدّثي الشروط.",
+          "Off for now because Munyati is free: the notice shows a paid listing fee. Before turning it on, tell Apple's App Review and update the terms.")}</p>
         <div className="row">
           <label>{t("سعر العرض لمدة شهر (ر.س)", "Price for a month (SAR)")}<input name="price" type="number" min="0" defaultValue={notice.price ?? 20} style={{ width: 120 }} /></label>
           <label>{t("رقم منيتي للتواصل", "Munyati's contact number")}<input name="phone" dir="ltr" defaultValue={local(notice.phone)} placeholder="05XXXXXXXX" style={{ width: 160 }} /></label>
