@@ -452,6 +452,10 @@ final class AppEnvironment {
             Analytics.setUserProperty(current.role?.rawValue, forName: "role")
             Crashlytics.crashlytics().setUserID(profile.id)
         }
+        // A token that arrived before sign-in (or while a guest) is registered again for this user.
+        if let token = pushService?.fcmToken {
+            try? await profileRepository.registerDeviceToken(token)
+        }
     }
 
     func signOut() async {
@@ -535,7 +539,11 @@ final class AppEnvironment {
 
     // MARK: - Push and links
 
+    /// Kept so a token can be registered again after sign-in (see `syncProfile`).
+    private weak var pushService: PushNotifying?
+
     func bindPush(_ service: PushNotifying) {
+        pushService = service
         service.onTokenChange = { [weak self] token in
             guard let self else { return }
             Task {
