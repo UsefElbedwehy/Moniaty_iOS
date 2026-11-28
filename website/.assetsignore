@@ -1,0 +1,7 @@
+README.md
+vercel.json
+wrangler.jsonc
+.env.local
+.gitignore
+.vercel
+.wrangler

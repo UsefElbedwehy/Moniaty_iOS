@@ -55,6 +55,21 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                 </select>
               </label>
             </div>
+            <p className="muted small">{t("الشراء داخل التطبيق: عند الإيقاف تعرض شاشة الباقات حالة الباقة فقط، بلا أسعار ولا زر شراء.", "Buying in the app: when off, the plans screen shows the plan status only, with no prices and no buy button.")}</p>
+            <div className="grid two">
+              <label>{t("شراء الباقات في تطبيق iOS", "Plan purchase in the iOS app")}
+                <select name="plan_purchase_ios" defaultValue={c.plan_purchase?.ios === "tap" ? "tap" : "off"}>
+                  <option value="off">{t("متوقف", "Off")}</option>
+                  <option value="tap">{t("مفعّل (Tap)", "On (Tap)")}</option>
+                </select>
+              </label>
+              <label>{t("شراء الباقات في تطبيق أندرويد", "Plan purchase in the Android app")}
+                <select name="plan_purchase_android" defaultValue={c.plan_purchase?.android === "tap" ? "tap" : "off"}>
+                  <option value="off">{t("متوقف", "Off")}</option>
+                  <option value="tap">{t("مفعّل (Tap)", "On (Tap)")}</option>
+                </select>
+              </label>
+            </div>
           </div>
 
           <div className="card stack">

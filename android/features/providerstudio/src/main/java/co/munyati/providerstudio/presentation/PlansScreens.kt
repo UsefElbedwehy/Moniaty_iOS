@@ -98,7 +98,7 @@ private fun day(instant: Instant?) = instant?.let { DisplayDates.pattern(it, "yM
 
 /** Trial countdown, current plan, or "your services are hidden" (docs/PLAN.md §4.7). */
 @Composable
-internal fun SubscriptionCard(subscription: SubscriptionOverview) {
+internal fun SubscriptionCard(subscription: SubscriptionOverview, purchaseEnabled: Boolean = true) {
     val navigator = LocalNavigator.current
     val e = subscription.entitlement
     val days = e.daysLeft()
@@ -122,7 +122,9 @@ internal fun SubscriptionCard(subscription: SubscriptionOverview) {
             val message = when (e.state) {
                 Entitlement.State.Trial, Entitlement.State.Subscribed ->
                     if (days != null && e.listedUntil != null) stringResource(R.string.studio_plan_card_until, day(e.listedUntil), days) else ""
-                Entitlement.State.Expired -> stringResource(R.string.studio_plan_card_expired_message)
+                Entitlement.State.Expired -> stringResource(
+                    if (purchaseEnabled) R.string.studio_plan_card_expired_message else R.string.studio_plan_card_expired_message_off,
+                )
                 Entitlement.State.Pending -> ""
             }
             Text(message, style = DS.type.subhead, color = DS.colors.textSecondary)
@@ -130,7 +132,7 @@ internal fun SubscriptionCard(subscription: SubscriptionOverview) {
             if (next != null && e.nextStartsAt != null) {
                 Text(stringResource(R.string.studio_plan_card_next, next.name, day(e.nextStartsAt)), style = DS.type.footnote, color = DS.colors.textSecondary)
             }
-            if (urgent) {
+            if (urgent && purchaseEnabled) {
                 PrimaryButton(
                     stringResource(if (e.state == Entitlement.State.Subscribed) R.string.studio_plan_card_renew else R.string.studio_plan_card_choose),
                 ) { navigator.navigate(PlansRoute()) }
@@ -153,11 +155,12 @@ internal fun PlansScreen(feature: StudioFeature, reason: String?) {
     var alert by remember { mutableStateOf<Pair<String, String?>?>(null) }
     /** A Tap payment opened in the browser, confirmed with the server when the app comes back. */
     var awaiting by remember { mutableStateOf<Pair<String, SubscriptionPlan>?>(null) }
+    val purchaseEnabled = feature.purchaseEnabled()
 
     LaunchedEffect(Unit) {
         analytics.screen("paywall")
         store.reload()
-        analytics(AnalyticsEvent.PaywallView, context = if (reason == null) "studio" else "limit")
+        if (purchaseEnabled) analytics(AnalyticsEvent.PaywallView, context = if (reason == null) "studio" else "limit")
     }
 
     suspend fun finish(paymentId: String, plan: SubscriptionPlan) {
@@ -238,8 +241,8 @@ internal fun PlansScreen(feature: StudioFeature, reason: String?) {
             verticalArrangement = Arrangement.spacedBy(DSSpacing.md),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(DSSpacing.xs)) {
-                Text(stringResource(R.string.studio_plans_headline), style = DS.type.title1, color = DS.colors.textPrimary)
-                Text(headline(subscription), style = DS.type.subhead, color = DS.colors.textSecondary)
+                Text(stringResource(if (purchaseEnabled) R.string.studio_plans_headline else R.string.studio_plans_headline_off), style = DS.type.title1, color = DS.colors.textPrimary)
+                Text(headline(subscription, purchaseEnabled), style = DS.type.subhead, color = DS.colors.textSecondary)
             }
             if (reason != null) {
                 Row(
@@ -254,14 +257,15 @@ internal fun PlansScreen(feature: StudioFeature, reason: String?) {
             subscription.plans.forEach { plan ->
                 PlanCard(
                     plan,
-                    isSelected = plan.id == selected?.id,
+                    isSelected = purchaseEnabled && plan.id == selected?.id,
                     isCurrent = subscription.entitlement.state == Entitlement.State.Subscribed && plan.id == subscription.entitlement.planId,
+                    purchaseEnabled = purchaseEnabled,
                 ) { selectedId = plan.id }
             }
-            Disclosure()
-            if (subscription.payments.isNotEmpty()) Payments(subscription)
+            if (purchaseEnabled) Disclosure()
+            if (purchaseEnabled && subscription.payments.isNotEmpty()) Payments(subscription)
         }
-        if (selected != null) {
+        if (purchaseEnabled && selected != null) {
             Column(Modifier.background(DS.colors.surface)) {
                 HorizontalDivider(color = DS.colors.border)
                 PrimaryButton(
@@ -297,13 +301,13 @@ private fun defaultSelection(s: SubscriptionOverview): String? {
 }
 
 @Composable
-private fun headline(s: SubscriptionOverview): String {
+private fun headline(s: SubscriptionOverview, purchaseEnabled: Boolean): String {
     val e = s.entitlement
     return when (e.state) {
         Entitlement.State.Pending -> stringResource(R.string.studio_plans_sub_pending)
         Entitlement.State.Trial -> stringResource(R.string.studio_plans_sub_trial, day(e.trialEndsAt ?: Instant.now()))
         Entitlement.State.Subscribed -> stringResource(R.string.studio_plans_sub_subscribed, s.currentPlan?.name.orEmpty(), day(e.paidUntil ?: e.periodEndsAt ?: Instant.now()))
-        Entitlement.State.Expired -> stringResource(R.string.studio_plans_sub_expired)
+        Entitlement.State.Expired -> stringResource(if (purchaseEnabled) R.string.studio_plans_sub_expired else R.string.studio_plans_sub_expired_off)
     }
 }
 
@@ -320,23 +324,28 @@ private fun ctaTitle(plan: SubscriptionPlan, s: SubscriptionOverview): String {
 }
 
 @Composable
-private fun PlanCard(plan: SubscriptionPlan, isSelected: Boolean, isCurrent: Boolean, onClick: () -> Unit) {
+private fun PlanCard(plan: SubscriptionPlan, isSelected: Boolean, isCurrent: Boolean, purchaseEnabled: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(DSRadius.card)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(DS.colors.surface)
             .border(if (isSelected) 2.dp else 1.dp, if (isSelected) DS.colors.primary else DS.colors.border, shape)
-            .clickable(role = Role.RadioButton, onClick = onClick).padding(DSSpacing.md),
+            .then(if (purchaseEnabled) Modifier.clickable(role = Role.RadioButton, onClick = onClick) else Modifier)
+            .padding(DSSpacing.md),
         verticalArrangement = Arrangement.spacedBy(DSSpacing.sm),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DSSpacing.xs)) {
             Text(plan.name, style = DS.type.title2, color = DS.colors.textPrimary)
-            if (plan.isRecommended) StatusBadge(StatusBadgeKind.Featured, stringResource(R.string.studio_plans_recommended))
+            if (purchaseEnabled && plan.isRecommended) StatusBadge(StatusBadgeKind.Featured, stringResource(R.string.studio_plans_recommended))
             if (isCurrent) StatusBadge(StatusBadgeKind.Live, stringResource(R.string.studio_plans_current))
             Box(Modifier.weight(1f))
-            Icon(if (isSelected) Icons.Filled.RadioButtonChecked else Icons.Outlined.RadioButtonUnchecked, contentDescription = null,
-                tint = if (isSelected) DS.colors.primary else DS.colors.disabled)
+            if (purchaseEnabled) {
+                Icon(if (isSelected) Icons.Filled.RadioButtonChecked else Icons.Outlined.RadioButtonUnchecked, contentDescription = null,
+                    tint = if (isSelected) DS.colors.primary else DS.colors.disabled)
+            }
         }
-        Text(stringResource(R.string.studio_plans_price, formatSar(plan.priceSar)), style = DS.type.headline, color = DS.colors.primary)
+        if (purchaseEnabled) {
+            Text(stringResource(R.string.studio_plans_price, formatSar(plan.priceSar)), style = DS.type.headline, color = DS.colors.primary)
+        }
         plan.features.forEach { feature ->
             Row(horizontalArrangement = Arrangement.spacedBy(DSSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Check, contentDescription = null, tint = DS.colors.primary, modifier = Modifier.size(18.dp))
@@ -429,8 +438,8 @@ internal fun InsightsScreen(feature: StudioFeature) {
                     CircularProgressIndicator(color = DS.colors.primary, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
                 }
                 is ViewState.Error -> ErrorStateView(s.error) { scope.launch { load() } }
-                is ViewState.Loaded -> InsightsContent(s.value)
-                is ViewState.Refreshing -> InsightsContent(s.value)
+                is ViewState.Loaded -> InsightsContent(s.value, feature.purchaseEnabled())
+                is ViewState.Refreshing -> InsightsContent(s.value, feature.purchaseEnabled())
                 ViewState.Empty, ViewState.Offline -> ErrorStateView(AppError.Offline) { scope.launch { load() } }
             }
         }
@@ -438,7 +447,7 @@ internal fun InsightsScreen(feature: StudioFeature) {
 }
 
 @Composable
-private fun InsightsContent(insights: Insights) {
+private fun InsightsContent(insights: Insights, purchaseEnabled: Boolean) {
     val navigator = LocalNavigator.current
     val tiles = buildList {
         add(Triple(stringResource(R.string.studio_insights_profileViews), localizedNumber("${insights.profileViews}"), Icons.Outlined.PersonOutline))
@@ -479,7 +488,7 @@ private fun InsightsContent(insights: Insights) {
                 }
             }
         }
-    } else {
+    } else if (purchaseEnabled) {
         DSCard(Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(DSSpacing.sm)) {
                 Text(stringResource(R.string.studio_insights_upsell), style = DS.type.subhead, color = DS.colors.textPrimary)

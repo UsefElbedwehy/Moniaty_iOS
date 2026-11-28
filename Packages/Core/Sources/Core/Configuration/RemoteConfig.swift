@@ -70,6 +70,9 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
     public let socialLinks: [String: URL]
     public let support: SupportInfo
     public let update: UpdateInfo
+    /// How each platform sells provider plans: `"off"` (no purchasing in the app) or `"tap"`.
+    /// Keyed by platform (`"ios"`, `"android"`). Set from the dashboard (Settings → Subscriptions).
+    public let planPurchase: [String: String]?
 
     public init(
         branding: Branding,
@@ -81,7 +84,8 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
         cities: [String],
         socialLinks: [String: URL],
         support: SupportInfo,
-        update: UpdateInfo
+        update: UpdateInfo,
+        planPurchase: [String: String]? = nil
     ) {
         self.branding = branding
         self.featureFlags = featureFlags
@@ -93,10 +97,19 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
         self.socialLinks = socialLinks
         self.support = support
         self.update = update
+        self.planPurchase = planPurchase
     }
 
     public func isFeatureEnabled(_ key: String) -> Bool {
         featureFlags[key] ?? false
+    }
+
+    /// Fail-closed: a missing or unknown value means no purchasing in the app.
+    public func planPurchaseMode(platform: String) -> String {
+        switch planPurchase?[platform] {
+        case "tap": "tap"
+        default: "off"
+        }
     }
 }
 

@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves this folder as a static site on munyati.co.
+// Deploy: `npx wrangler deploy` from this folder, then add munyati.co and www.munyati.co as
+// custom domains (Workers & Pages → munyati-website → Settings → Domains & Routes).
+// Rewrites live in _redirects, headers in _headers (both mirror vercel.json).
+{
+  "name": "munyati-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -365,7 +365,12 @@ struct ServiceEditScreen: View {
                     await store.reload()
                     dismiss()
                 case .limitReached(let max):
-                    paywallReason = StudioL10n.format("limit.services", max)
+                    // With in-app purchasing off there's nothing to buy: say the limit only.
+                    if feature.purchaseEnabled() {
+                        paywallReason = StudioL10n.format("limit.services", max)
+                    } else {
+                        message = StudioL10n.format("limit.services.off", max)
+                    }
                 case .invalidMedia:
                     message = StudioL10n.string("save.invalidMedia")
                 }
@@ -523,7 +528,11 @@ struct StoreEditScreen: View {
                     await store.reload()
                     dismiss()
                 case .limitReached(let max):
-                    paywallReason = StudioL10n.format("limit.stores", max)
+                    if feature.purchaseEnabled() {
+                        paywallReason = StudioL10n.format("limit.stores", max)
+                    } else {
+                        message = StudioL10n.format("limit.stores", max)
+                    }
                 case .invalidMedia:
                     message = StudioL10n.string("common.saveFailed")
                 }

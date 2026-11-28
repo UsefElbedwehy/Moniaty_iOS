@@ -43,6 +43,7 @@
     <string name="studio_insights_upsell_cta">عرض الباقات</string>
     <string name="studio_limit_photos">وصلتِ إلى الحد الأقصى للصور في باقتك (%d).</string>
     <string name="studio_limit_services">وصلتِ إلى الحد الأقصى للخدمات النشطة في باقتك (%d). أوقفي خدمة أخرى أو رقّي باقتك.</string>
+    <string name="studio_limit_services_off">وصلتِ إلى الحد الأقصى للخدمات النشطة في باقتك (%d). أوقفي خدمة أخرى لإضافة هذه.</string>
     <string name="studio_limit_stores">وصلتِ إلى الحد الأقصى للمتاجر في باقتك (%d).</string>
     <string name="studio_location_hint">حرّكي الخريطة حتى يقع الدبوس على موقعك.</string>
     <string name="studio_photo_failed">تعذّر رفع بعض الصور. حاولي مرة أخرى.</string>
@@ -52,6 +53,7 @@
     <string name="studio_plan_card_choose">اختاري باقتك</string>
     <string name="studio_plan_card_expired">خدماتك مخفية الآن</string>
     <string name="studio_plan_card_expired_message">انتهت فترتك. خدماتك محفوظة وستظهر للعرائس فور اشتراكك.</string>
+    <string name="studio_plan_card_expired_message_off">انتهت فترتك. خدماتك محفوظة ومخفية عن العرائس حالياً.</string>
     <string name="studio_plan_card_next">بعدها: باقة %1$s من %2$s</string>
     <string name="studio_plan_card_renew">تجديد الاشتراك</string>
     <string name="studio_plan_card_subscribed">باقتك</string>
@@ -67,6 +69,7 @@
     <string name="studio_plans_error_plan_unavailable">هذه الباقة غير متاحة حالياً.</string>
     <string name="studio_plans_error_too_many_attempts">محاولات كثيرة، حاولي بعد قليل.</string>
     <string name="studio_plans_headline">اختاري باقتك</string>
+    <string name="studio_plans_headline_off">باقتك</string>
     <string name="studio_plans_payment_captured">مدفوعة</string>
     <string name="studio_plans_payment_failed">فشلت</string>
     <string name="studio_plans_payment_initiated">لم يكتمل</string>
@@ -80,6 +83,7 @@
     <string name="studio_plans_result_failed">لم تكتمل عملية الدفع، حاولي مرة أخرى.</string>
     <string name="studio_plans_result_review">استلمنا الدفعة وسيراجعها فريق منيتي قريباً.</string>
     <string name="studio_plans_sub_expired">اشتركي لتظهر خدماتك للعرائس من جديد.</string>
+    <string name="studio_plans_sub_expired_off">انتهت فترتك. خدماتك محفوظة.</string>
     <string name="studio_plans_sub_pending">تبدأ فترتك المجانية (شهران) فور موافقة الإدارة على حسابك.</string>
     <string name="studio_plans_sub_subscribed">باقتك الحالية %1$s حتى %2$s.</string>
     <string name="studio_plans_sub_trial">أنتِ في الفترة المجانية حتى %s. إذا اشتركتِ الآن تبدأ باقتك بعد انتهائها.</string>

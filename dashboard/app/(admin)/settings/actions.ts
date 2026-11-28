@@ -32,6 +32,12 @@ export async function saveSettings(form: FormData) {
     ...c,
     trial_days: num(form, "trial_days"),
     trial_plan_id: str(form, "trial_plan_id"),
+    // Anything but "tap" means no purchasing in that app (the apps fail closed too).
+    plan_purchase: {
+      ...obj(c.plan_purchase),
+      ios: str(form, "plan_purchase_ios") === "tap" ? "tap" : "off",
+      android: str(form, "plan_purchase_android") === "tap" ? "tap" : "off",
+    },
     timeouts_hours: {
       request: num(form, "t_request"), proposal: num(form, "t_proposal"),
       payment: num(form, "t_payment"), receipt_confirmation: num(form, "t_receipt"),

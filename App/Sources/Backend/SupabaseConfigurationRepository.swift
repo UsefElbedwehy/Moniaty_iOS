@@ -71,6 +71,7 @@ private struct RemoteConfigDTO: Decodable, Sendable {
     let socialLinks: [String: URL]
     let support: SupportDTO
     let update: UpdateInfoDTO?
+    let planPurchase: [String: String]?
 
     func toDomain() -> RemoteConfig {
         RemoteConfig(
@@ -100,7 +101,8 @@ private struct RemoteConfigDTO: Decodable, Sendable {
                 updateMessage: update?.updateMessage,
                 forceUpdate: update?.forceUpdate ?? false,
                 storeURL: update?.storeUrl
-            )
+            ),
+            planPurchase: planPurchase
         )
     }
 }

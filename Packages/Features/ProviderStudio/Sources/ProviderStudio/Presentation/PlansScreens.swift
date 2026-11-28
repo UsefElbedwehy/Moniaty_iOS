@@ -10,6 +10,8 @@ import Catalog
 /// Trial countdown, current plan, or "your services are hidden" (docs/PLAN.md §4.7).
 struct SubscriptionCard: View {
     let subscription: SubscriptionOverview
+    /// False when plans can't be bought in the app: no "choose / renew" link.
+    var purchaseEnabled = true
 
     private var entitlement: Entitlement { subscription.entitlement }
 
@@ -36,7 +38,7 @@ struct SubscriptionCard: View {
                         .font(.dsFootnote)
                         .foregroundStyle(Color.dsTextSecondary)
                 }
-                if urgent {
+                if urgent && purchaseEnabled {
                     NavigationLink(value: StudioRoute.plans) {
                         PlanLinkLabel(title: StudioL10n.string(entitlement.state == .subscribed ? "plan.card.renew" : "plan.card.choose"))
                     }
@@ -70,7 +72,7 @@ struct SubscriptionCard: View {
             guard let days, let end = entitlement.listedUntil else { return "" }
             return StudioL10n.format("plan.card.until", end.displayFormatted(date: .abbreviated, time: .omitted), days)
         case .expired:
-            return StudioL10n.string("plan.card.expired.message")
+            return StudioL10n.string(purchaseEnabled ? "plan.card.expired.message" : "plan.card.expired.message.off")
         case .pending:
             return ""
         }
@@ -92,6 +94,7 @@ struct PlansScreen: View {
     @Environment(\.openURL) private var openURL
 
     private var store: StudioStore { feature.store }
+    private var purchaseEnabled: Bool { feature.purchaseEnabled() }
 
     private struct PlanAlert: Identifiable {
         let id = UUID()
@@ -116,7 +119,9 @@ struct PlansScreen: View {
         }
         .task {
             await store.reload()
-            analytics(.paywallView, nil, context: reason == nil ? "studio" : "limit")
+            if purchaseEnabled {
+                analytics(.paywallView, nil, context: reason == nil ? "studio" : "limit")
+            }
         }
         .trackScreen("paywall")
     }
@@ -127,7 +132,7 @@ struct PlansScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.md) {
                 VStack(alignment: .leading, spacing: DSSpacing.xs) {
-                    StudioL10n.text("plans.headline").font(.dsTitle1)
+                    StudioL10n.text(purchaseEnabled ? "plans.headline" : "plans.headline.off").font(.dsTitle1)
                     Text(verbatim: headline(subscription)).font(.dsSubhead).foregroundStyle(Color.dsTextSecondary)
                 }
                 if let reason {
@@ -139,19 +144,22 @@ struct PlansScreen: View {
                 }
                 ForEach(subscription.plans) { plan in
                     PlanCardView(plan: plan,
-                                 isSelected: plan.id == selected?.id,
-                                 isCurrent: subscription.entitlement.state == .subscribed && plan.id == subscription.entitlement.planId)
-                        .onTapGesture { selectedId = plan.id }
+                                 isSelected: purchaseEnabled && plan.id == selected?.id,
+                                 isCurrent: subscription.entitlement.state == .subscribed && plan.id == subscription.entitlement.planId,
+                                 purchaseEnabled: purchaseEnabled)
+                        .onTapGesture { if purchaseEnabled { selectedId = plan.id } }
                 }
-                disclosure
-                if !subscription.payments.isEmpty {
+                if purchaseEnabled {
+                    disclosure
+                }
+                if purchaseEnabled && !subscription.payments.isEmpty {
                     paymentsSection(subscription)
                 }
             }
             .padding(DSSpacing.lg)
         }
         .safeAreaInset(edge: .bottom) {
-            if let selected {
+            if purchaseEnabled, let selected {
                 PrimaryButton(LocalizedStringKey(ctaTitle(selected, subscription)), isLoading: isPaying,
                               isEnabled: subscription.entitlement.state != .pending) {
                     pay(selected)
@@ -215,7 +223,7 @@ struct PlansScreen: View {
             let end = (e.paidUntil ?? e.periodEndsAt ?? .now).displayFormatted(date: .abbreviated, time: .omitted)
             return StudioL10n.format("plans.sub.subscribed", subscription.currentPlan?.name ?? "", end)
         case .expired:
-            return StudioL10n.string("plans.sub.expired")
+            return StudioL10n.string(purchaseEnabled ? "plans.sub.expired" : "plans.sub.expired.off")
         }
     }
 
@@ -285,25 +293,31 @@ struct PlanCardView: View {
     let plan: SubscriptionPlan
     let isSelected: Bool
     let isCurrent: Bool
+    /// False: no price, no "most popular" badge and no selection circle (status only).
+    var purchaseEnabled = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.sm) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: plan.name).font(.dsTitle2)
-                if plan.isRecommended {
+                if purchaseEnabled && plan.isRecommended {
                     StatusBadge(kind: .featured, text: StudioL10n.key("plans.recommended"))
                 }
                 if isCurrent {
                     StatusBadge(kind: .live, text: StudioL10n.key("plans.current"))
                 }
                 Spacer()
-                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .foregroundStyle(isSelected ? Color.dsPrimary : Color.dsDisabled)
-                    .accessibilityHidden(true)
+                if purchaseEnabled {
+                    Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
+                        .foregroundStyle(isSelected ? Color.dsPrimary : Color.dsDisabled)
+                        .accessibilityHidden(true)
+                }
             }
-            Text(verbatim: StudioL10n.format("plans.price", formatSAR(plan.priceSar)))
-                .font(.dsHeadline)
-                .foregroundStyle(Color.dsPrimary)
+            if purchaseEnabled {
+                Text(verbatim: StudioL10n.format("plans.price", formatSAR(plan.priceSar)))
+                    .font(.dsHeadline)
+                    .foregroundStyle(Color.dsPrimary)
+            }
             ForEach(plan.features, id: \.self) { feature in
                 Label { Text(verbatim: feature) } icon: {
                     Image(systemName: "checkmark").foregroundStyle(Color.dsPrimary)
@@ -318,7 +332,7 @@ struct PlanCardView: View {
             .strokeBorder(isSelected ? Color.dsPrimary : Color.dsBorder, lineWidth: isSelected ? 2 : 1))
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(purchaseEnabled ? (isSelected ? [.isButton, .isSelected] : .isButton) : [])
     }
 }
 
@@ -401,7 +415,7 @@ struct InsightsScreen: View {
                     }
                 }
             }
-        } else {
+        } else if feature.purchaseEnabled() {
             DSCard {
                 VStack(alignment: .leading, spacing: DSSpacing.sm) {
                     StudioL10n.text("insights.upsell").font(.dsSubhead)

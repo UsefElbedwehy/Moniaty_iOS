@@ -68,6 +68,7 @@
 "service.active" = "Visible to brides";
 "service.active.footer" = "You can pause a service without deleting it. Paused services don't count toward your plan limit.";
 "limit.services" = "You've reached the limit (%d active services). Pause another service or upgrade your plan.";
+"limit.services.off" = "You've reached the limit (%d active services). Pause another service to add this one.";
 "limit.stores" = "You've reached the limit (%d stores).";
 "store.hidden" = "Hidden";
 "stores.empty.title" = "No stores";
@@ -93,6 +94,7 @@
 "plan.card.subscribed" = "Your plan";
 "plan.card.expired" = "Your services are hidden";
 "plan.card.expired.message" = "Your period ended. Your services are saved and come back as soon as you subscribe.";
+"plan.card.expired.message.off" = "Your period ended. Your services are saved and hidden from brides for now.";
 "plan.card.until" = "Until %1$@ · %2$d days left";
 "plan.card.next" = "Then: %1$@ from %2$@";
 "plan.card.choose" = "Choose your plan";
@@ -100,10 +102,12 @@
 
 "plans.title" = "Plans";
 "plans.headline" = "Choose your plan";
+"plans.headline.off" = "Your plan";
 "plans.sub.pending" = "Your 2-month free trial starts as soon as an admin approves your account.";
 "plans.sub.trial" = "You're on the free trial until %@. If you subscribe now, your plan starts when it ends.";
 "plans.sub.subscribed" = "You're on %1$@ until %2$@.";
 "plans.sub.expired" = "Subscribe to show your services to brides again.";
+"plans.sub.expired.off" = "Your period ended. Your services are saved.";
 "plans.price" = "%@ / month";
 "plans.recommended" = "Most popular";
 "plans.current" = "Current";

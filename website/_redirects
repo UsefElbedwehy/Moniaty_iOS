@@ -1,0 +1,17 @@
+# Same rewrites as vercel.json (status 200 = serve that page, keep the URL).
+/terms            /legal  200
+/privacy          /legal  200
+/about            /legal  200
+/faq              /legal  200
+/provider-terms   /legal  200
+/en/terms         /legal  200
+/en/privacy       /legal  200
+/en/about         /legal  200
+/en/faq           /legal  200
+/en/provider-terms /legal 200
+/p/*              /open   200
+/s/*              /open   200
+/store/*          /open   200
+/c/*              /open   200
+/b/*              /open   200
+/plans            /open   200
