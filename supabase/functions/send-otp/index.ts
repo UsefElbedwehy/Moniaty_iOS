@@ -5,7 +5,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp, json, corsHeaders, requireEnv } from "../_shared/http.ts";
 import { normalizeSaudiMobile } from "../_shared/phone.ts";
-import { generateOTP, hashOTP } from "../_shared/otp.ts";
+import { devCodeFor, generateOTP, hashOTP } from "../_shared/otp.ts";
 import { sendSms } from "../_shared/sms.ts";
 
 const LIMIT_MESSAGES: Record<string, string> = {
@@ -29,11 +29,10 @@ Deno.serve(async (req) => {
     const secret = requireEnv("OTP_HASH_SECRET");
 
     // Test numbers get a fixed code and no SMS (see _shared/otp.ts devBypass).
-    const devPhones = (Deno.env.get("DEV_PHONES") ?? "").split(",").map((s) => s.trim());
-    const devCode = Deno.env.get("DEV_OTP_CODE") ?? "";
-    const isDev = devCode.length === 6 && devPhones.includes(normalized);
+    const devCode = devCodeFor(normalized);
+    const isDev = devCode !== null;
 
-    const code = isDev ? devCode : generateOTP();
+    const code = devCode ?? generateOTP();
     const { data: issued, error } = await admin.rpc("otp_issue", {
       p_phone: normalized,
       p_ip: clientIp(req),
