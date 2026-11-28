@@ -68,7 +68,7 @@ export async function saveDressNotice(form: FormData) {
   if (raw && !phone) return done("/dresses", { message: await tr("الرقم يجب أن يكون جوالاً سعودياً", "The number must be a Saudi mobile") });
   const { data } = await supabase.from("app_config").select("config").eq("id", 1).single();
   const config = (data?.config ?? {}) as Record<string, unknown>;
-  const next = { ...config, dress_listing: { price: num(form, "price"), days: 30, phone } };
+  const next = { ...config, dress_listing: { show: bool(form, "show"), price: num(form, "price"), days: 30, phone } };
   const { error } = await supabase.from("app_config").update({ config: next }).eq("id", 1);
   return done("/dresses", error);
 }
