@@ -106,6 +106,8 @@
 "plans.sub.pending" = "Your 2-month free trial starts as soon as an admin approves your account.";
 "plans.sub.trial" = "You're on the free trial until %@. If you subscribe now, your plan starts when it ends.";
 "plans.sub.subscribed" = "You're on %1$@ until %2$@.";
+"plans.sub.free_account" = "You're on %@, free from Munyati with no end date.";
+"plan.card.free_account" = "A free account from Munyati, with no end date.";
 "plans.sub.expired" = "Subscribe to show your services to brides again.";
 "plans.sub.expired.off" = "Your period ended. Your services are saved.";
 "plans.price" = "%@ / month";

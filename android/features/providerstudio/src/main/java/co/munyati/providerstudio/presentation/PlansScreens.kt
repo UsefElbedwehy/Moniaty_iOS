@@ -121,7 +121,8 @@ internal fun SubscriptionCard(subscription: SubscriptionOverview, purchaseEnable
             }
             val message = when (e.state) {
                 Entitlement.State.Trial, Entitlement.State.Subscribed ->
-                    if (days != null && e.listedUntil != null) stringResource(R.string.studio_plan_card_until, day(e.listedUntil), days) else ""
+                    if (e.isFreeAccount) stringResource(R.string.studio_plan_card_free_account)
+                    else if (days != null && e.listedUntil != null) stringResource(R.string.studio_plan_card_until, day(e.listedUntil), days) else ""
                 Entitlement.State.Expired -> stringResource(
                     if (purchaseEnabled) R.string.studio_plan_card_expired_message else R.string.studio_plan_card_expired_message_off,
                 )
@@ -306,7 +307,8 @@ private fun headline(s: SubscriptionOverview, purchaseEnabled: Boolean): String 
     return when (e.state) {
         Entitlement.State.Pending -> stringResource(R.string.studio_plans_sub_pending)
         Entitlement.State.Trial -> stringResource(R.string.studio_plans_sub_trial, day(e.trialEndsAt ?: Instant.now()))
-        Entitlement.State.Subscribed -> stringResource(R.string.studio_plans_sub_subscribed, s.currentPlan?.name.orEmpty(), day(e.paidUntil ?: e.periodEndsAt ?: Instant.now()))
+        Entitlement.State.Subscribed -> if (e.isFreeAccount) stringResource(R.string.studio_plans_sub_free_account, s.currentPlan?.name.orEmpty())
+        else stringResource(R.string.studio_plans_sub_subscribed, s.currentPlan?.name.orEmpty(), day(e.paidUntil ?: e.periodEndsAt ?: Instant.now()))
         Entitlement.State.Expired -> stringResource(if (purchaseEnabled) R.string.studio_plans_sub_expired else R.string.studio_plans_sub_expired_off)
     }
 }

@@ -9,7 +9,7 @@ import { isOwner } from "@/lib/admin";
 import { thumbUrl } from "@/lib/format";
 import { i18n } from "@/lib/i18n";
 import { bookingStatus, providerStatus } from "@/lib/labels";
-import { grantSubscription, reviewProvider, setServiceStatus } from "../actions";
+import { grantSubscription, reviewProvider, setFreeAccount, setServiceStatus } from "../actions";
 
 export default async function ProviderDetail({ params, searchParams }: {
   params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -32,6 +32,10 @@ export default async function ProviderDetail({ params, searchParams }: {
     supabase.from("provider_payment_methods").select("kind, label, account_name, value, is_active").eq("provider_id", id),
   ]);
   const back = `/providers/${id}`;
+  const planName = (planId: string) => {
+    const pl = (plans.data ?? []).find((x) => x.id === planId);
+    return pl ? (lang === "ar" ? pl.name_ar : pl.name_en) : planId;
+  };
   const owner = await isOwner();
 
   return (
@@ -93,6 +97,23 @@ export default async function ProviderDetail({ params, searchParams }: {
               <textarea name="note" defaultValue={p.review_note ?? ""} />
             </label>
             <ConfirmButton message={t("حفظ القرار وإشعار مقدّمة الخدمة؟", "Save the decision and notify the provider?")}>{t("حفظ القرار", "Save decision")}</ConfirmButton>
+          </form>
+
+          <h2>{t("حساب مجاني", "Free account")}</h2>
+          <p className="muted small">
+            {p.free_plan_id
+              ? t(`مفعّل بباقة ${planName(p.free_plan_id)} منذ ${fmtDate(p.free_granted_at)}، بلا تاريخ انتهاء.${p.free_note ? ` السبب: ${p.free_note}` : ""}`,
+                  `On, with the ${planName(p.free_plan_id)} plan since ${fmtDate(p.free_granted_at)}, with no end date.${p.free_note ? ` Reason: ${p.free_note}` : ""}`)
+              : t("تظهر مقدّمة الخدمة للعرائس بمزايا الباقة المختارة دون اشتراك ولا تاريخ انتهاء، حتى تلغيه.", "The provider is shown to brides with the chosen plan's features, with no subscription and no end date, until you remove it.")}
+          </p>
+          <form className="inline" action={setFreeAccount}>
+            <input type="hidden" name="id" value={id} />
+            <select name="plan" defaultValue={p.free_plan_id ?? ""}>
+              <option value="">{t("بدون (إلغاء)", "None (remove)")}</option>
+              {(plans.data ?? []).map((pl) => <option key={pl.id} value={pl.id}>{lang === "ar" ? pl.name_ar : pl.name_en}</option>)}
+            </select>
+            <input name="note" placeholder={t("السبب", "Reason")} defaultValue={p.free_note ?? ""} />
+            <ConfirmButton message={t("حفظ الحساب المجاني لمقدّمة الخدمة؟", "Save this provider's free account?")} className="secondary">{t("حفظ", "Save")}</ConfirmButton>
           </form>
 
           <h2>{t("إضافة مدة مجانية", "Grant free time")}</h2>

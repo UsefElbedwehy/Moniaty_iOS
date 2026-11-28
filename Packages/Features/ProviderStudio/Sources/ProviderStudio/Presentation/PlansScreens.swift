@@ -69,6 +69,7 @@ struct SubscriptionCard: View {
     private func message(days: Int?) -> String {
         switch entitlement.state {
         case .trial, .subscribed:
+            if entitlement.isFreeAccount { return StudioL10n.string("plan.card.free_account") }
             guard let days, let end = entitlement.listedUntil else { return "" }
             return StudioL10n.format("plan.card.until", end.displayFormatted(date: .abbreviated, time: .omitted), days)
         case .expired:
@@ -220,6 +221,9 @@ struct PlansScreen: View {
             let end = (e.trialEndsAt ?? .now).displayFormatted(date: .abbreviated, time: .omitted)
             return StudioL10n.format("plans.sub.trial", end)
         case .subscribed:
+            if e.isFreeAccount {
+                return StudioL10n.format("plans.sub.free_account", subscription.currentPlan?.name ?? "")
+            }
             let end = (e.paidUntil ?? e.periodEndsAt ?? .now).displayFormatted(date: .abbreviated, time: .omitted)
             return StudioL10n.format("plans.sub.subscribed", subscription.currentPlan?.name ?? "", end)
         case .expired:

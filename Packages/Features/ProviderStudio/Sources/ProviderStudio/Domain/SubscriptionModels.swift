@@ -41,6 +41,9 @@ public struct Entitlement: Sendable, Decodable, Equatable {
     public let nextStartsAt: Date?
     public let isListed: Bool
 
+    /// A plan given free by Munyati with no end date (dashboard → provider → "Free account").
+    public var isFreeAccount: Bool { state == .subscribed && source == "free_account" }
+
     /// When the listing stops unless the provider pays: the trial end, or the paid time's end.
     public var listedUntil: Date? {
         switch state {

@@ -27,3 +27,16 @@ export async function grantSubscription(form: FormData) {
   });
   return done(`/providers/${id}`, rpcError(result), ["تمت إضافة المدة", "Free time granted"]);
 }
+
+/** Gives a provider a plan for free with no end date, or removes it (empty plan). */
+export async function setFreeAccount(form: FormData) {
+  const id = str(form, "id");
+  const plan = optStr(form, "plan");
+  const supabase = await supabaseServer();
+  const result = await supabase.rpc("admin_set_free_account", {
+    p_provider: id, p_plan: plan, p_note: optStr(form, "note"),
+  });
+  return done(`/providers/${id}`, rpcError(result), plan
+    ? ["تم تفعيل الحساب المجاني", "Free account turned on"]
+    : ["تم إلغاء الحساب المجاني", "Free account removed"]);
+}
