@@ -1,8 +1,12 @@
 # Reply to App Review (Guideline 2.1, Information Needed)
 
 Paste the block below into **App Store Connect → the version → App Review Information → Notes**
-(limit 4,000 characters; this is about 3,400). Upload the screen recording in **Attachment** in
-the same section. Replace the three numbers and the code in brackets first.
+(limit 4,000 characters). Upload the screen recording in **Attachment** in the same section.
+Replace [CODE] with the 6-digit demo code (Supabase secret DEV_OTP_CODE) and fill in the company first.
+
+Demo numbers (Supabase secret DEV_PHONES): **+966500000103** bride, **+966500000105** approved
+provider, **+966500000101** new provider. Keep 101 unused until Apple has reviewed, so it still
+shows the join form. In **Sign-in information** enter username `500000105` and the demo code.
 
 Before submitting, in the dashboard → Settings → Subscriptions: **"Free for all providers" must be On**
 (it is by default) and "Plan purchase in the iOS app" Off. Every sentence about price below is only
@@ -18,10 +22,10 @@ Attached in App Review Information → Attachment (recorded on iPhone, latest iO
 Munyati (منيتي) is a wedding-services marketplace for Saudi Arabia. Brides find verified service providers (makeup artists, photographers, venues, henna artists and more), see their photos, full prices and reviews, and request a booking for a date and time. Providers (Saudi businesses and freelancers) receive and manage those requests. It solves a real problem: today brides plan through scattered Instagram and WhatsApp messages with no clear prices, availability or reviews. The app is Arabic-first with full English.
 
 3. HOW TO USE IT (DEMO ACCOUNTS)
-Sign-in is by Saudi mobile number + SMS code. These numbers accept the fixed code [CODE] (no SMS is sent):
-- Bride: [+9665XXXXXXX1]. On the first screen choose "I'm a bride". Has bookings in several states.
-- Provider (approved): [+9665XXXXXXX2]. Choose "I'm a service provider". Has services and incoming bookings.
-- New provider: [+9665XXXXXXX3]. Shows the join form and an automatic demo booking request to practise on.
+Sign-in is by Saudi mobile number + SMS code. The +966 prefix is already shown; type the 9 digits after it. These numbers accept the fixed code [CODE] (no SMS is sent):
+- Bride: +966500000103 (type 500000103). On the first screen choose "I'm a bride". Book the demo provider's service to see the whole flow.
+- Provider (approved): +966500000105 (type 500000105). Choose "I'm a service provider". Has a service and its booking requests.
+- New provider: +966500000101 (type 500000101). Shows the join form and an automatic demo booking request to practise on.
 Browsing works without an account; login is asked only to book, favourite or review.
 Main flow: Home → open a service → Book → pick day and time → send. The provider approves in Bookings. The bride then pays the provider directly and uploads the receipt in the booking; the provider confirms it; after the date both sides can review.
 
