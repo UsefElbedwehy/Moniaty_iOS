@@ -54,6 +54,7 @@
     <string name="studio_plan_card_expired">خدماتك مخفية الآن</string>
     <string name="studio_plan_card_expired_message">انتهت فترتك. خدماتك محفوظة وستظهر للعرائس فور اشتراكك.</string>
     <string name="studio_plan_card_expired_message_off">انتهت فترتك. خدماتك محفوظة ومخفية عن العرائس حالياً.</string>
+    <string name="studio_plan_card_free_account">حساب مجاني من منيتي، بلا تاريخ انتهاء.</string>
     <string name="studio_plan_card_next">بعدها: باقة %1$s من %2$s</string>
     <string name="studio_plan_card_renew">تجديد الاشتراك</string>
     <string name="studio_plan_card_subscribed">باقتك</string>
@@ -84,6 +85,7 @@
     <string name="studio_plans_result_review">استلمنا الدفعة وسيراجعها فريق منيتي قريباً.</string>
     <string name="studio_plans_sub_expired">اشتركي لتظهر خدماتك للعرائس من جديد.</string>
     <string name="studio_plans_sub_expired_off">انتهت فترتك. خدماتك محفوظة.</string>
+    <string name="studio_plans_sub_free_account">باقتك الحالية %s، مجاناً من منيتي بلا تاريخ انتهاء.</string>
     <string name="studio_plans_sub_pending">تبدأ فترتك المجانية (شهران) فور موافقة الإدارة على حسابك.</string>
     <string name="studio_plans_sub_subscribed">باقتك الحالية %1$s حتى %2$s.</string>
     <string name="studio_plans_sub_trial">أنتِ في الفترة المجانية حتى %s. إذا اشتركتِ الآن تبدأ باقتك بعد انتهائها.</string>

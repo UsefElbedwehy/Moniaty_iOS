@@ -54,6 +54,7 @@
     <string name="studio_plan_card_expired">Your services are hidden</string>
     <string name="studio_plan_card_expired_message">Your period ended. Your services are saved and come back as soon as you subscribe.</string>
     <string name="studio_plan_card_expired_message_off">Your period ended. Your services are saved and hidden from brides for now.</string>
+    <string name="studio_plan_card_free_account">A free account from Munyati, with no end date.</string>
     <string name="studio_plan_card_next">Then: %1$s from %2$s</string>
     <string name="studio_plan_card_renew">Renew</string>
     <string name="studio_plan_card_subscribed">Your plan</string>
@@ -84,6 +85,7 @@
     <string name="studio_plans_result_review">We received the payment and the Munyati team will review it shortly.</string>
     <string name="studio_plans_sub_expired">Subscribe to show your services to brides again.</string>
     <string name="studio_plans_sub_expired_off">Your period ended. Your services are saved.</string>
+    <string name="studio_plans_sub_free_account">You\'re on %s, free from Munyati with no end date.</string>
     <string name="studio_plans_sub_pending">Your 2-month free trial starts as soon as an admin approves your account.</string>
     <string name="studio_plans_sub_subscribed">You\'re on %1$s until %2$s.</string>
     <string name="studio_plans_sub_trial">You\'re on the free trial until %s. If you subscribe now, your plan starts when it ends.</string>

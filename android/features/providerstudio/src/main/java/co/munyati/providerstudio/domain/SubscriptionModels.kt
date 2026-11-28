@@ -65,6 +65,9 @@ data class Entitlement(
     val nextStartsAt: Instant? get() = PostgresDate.parse(nextStartsAtRaw)
 
     /** When the listing stops unless the provider pays: the trial end, or the paid time's end. */
+    /** A plan given free by Munyati with no end date (dashboard → provider → "Free account"). */
+    val isFreeAccount: Boolean get() = state == State.Subscribed && source == "free_account"
+
     val listedUntil: Instant?
         get() = when (state) {
             State.Trial -> paidUntil ?: trialEndsAt
