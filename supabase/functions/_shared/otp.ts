@@ -29,18 +29,19 @@ export function generateOTP(): string {
 
 /** The fixed test code, or null when DEV_OTP_CODE is not a 6-digit value. */
 function devCode(): string | null {
-  const code = (Deno.env.get("DEV_OTP_CODE") ?? "").replace(/["'\s]/g, "");
+  const code = (Deno.env.get("DEV_OTP_CODE") ?? "").replace(/[^\d]/g, "");
   return /^\d{6}$/.test(code) ? code : null;
 }
 
 /** Test numbers that accept a fixed code. Only active when both env vars are set, so a
  *  missing variable can never open a back door. DEV_PHONES entries may be in any Saudi
- *  format ("05…", "9665…", "+9665…"), separated by commas or new lines. */
+ *  format ("05…", "9665…", "+9665…"), separated by commas or new lines; quotes (straight
+ *  or curly) and other stray characters are ignored. */
 export function isDevPhone(phone: string): boolean {
   if (!devCode()) return false;
   return (Deno.env.get("DEV_PHONES") ?? "")
     .split(/[,;\n]+/)
-    .map((s) => normalizeSaudiMobile(s.replace(/["']/g, "")))
+    .map((s) => normalizeSaudiMobile(s.replace(/[^\d+٠-٩۰-۹]/g, "")))
     .includes(phone);
 }
 
