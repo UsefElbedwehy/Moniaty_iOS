@@ -151,7 +151,12 @@ class AppEnvironment(private val context: Context) {
             accountDeleter = null
         }
         // Dashboard → Settings → "Plan purchase (Android)". Read live; off until the config says "tap".
-        studio.setPurchaseEnabled { remoteConfig.config?.planPurchaseMode("android") == "tap" }
+        studio.setPurchaseEnabled {
+            val config = remoteConfig.config
+            config != null && config.showsPlans && config.planPurchaseMode("android") == "tap"
+        }
+        // Dashboard → Settings → "Free for all providers": no plans, trials or subscriptions shown.
+        studio.setShowsPlans { remoteConfig.config?.showsPlans ?: false }
         catalog = CatalogFeature(
             repository = catalogRepository,
             context = CatalogContext(citySummary = allCitiesLabel()),

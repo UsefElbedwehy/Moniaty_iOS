@@ -88,7 +88,7 @@
 "studio.plans" = "Plan and subscription";
 "studio.insights" = "Insights";
 "studio.insights.subtitle" = "Views and requests";
-"limit.photos" = "You've reached your plan's limit (%d photos).";
+"limit.photos" = "You've reached the limit (%d photos).";
 
 "plan.card.trial" = "Free trial";
 "plan.card.subscribed" = "Your plan";

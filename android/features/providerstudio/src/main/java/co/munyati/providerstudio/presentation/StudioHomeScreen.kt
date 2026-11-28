@@ -116,7 +116,9 @@ private fun Content(feature: StudioFeature, business: MyBusiness, businessName: 
         }
     }
     StatusCard(business)
-    store.subscription?.takeIf { it.entitlement.state != Entitlement.State.Pending }?.let { SubscriptionCard(it, feature.purchaseEnabled()) }
+    if (feature.showsPlans()) {
+        store.subscription?.takeIf { it.entitlement.state != Entitlement.State.Pending }?.let { SubscriptionCard(it, feature.purchaseEnabled()) }
+    }
 
     val steps = business.setupSteps
     if (steps.any { !it.done }) {
@@ -140,7 +142,9 @@ private fun Content(feature: StudioFeature, business: MyBusiness, businessName: 
         }
         if (business.status == MyBusiness.Status.Approved) {
             StudioRow(Icons.Outlined.BarChart, stringResource(R.string.studio_studio_insights), stringResource(R.string.studio_studio_insights_subtitle)) { navigator.navigate(InsightsRoute) }
-            StudioRow(Icons.Outlined.WorkspacePremium, stringResource(R.string.studio_studio_plans), store.subscription?.currentPlan?.name) { navigator.navigate(PlansRoute()) }
+            if (feature.showsPlans()) {
+                StudioRow(Icons.Outlined.WorkspacePremium, stringResource(R.string.studio_studio_plans), store.subscription?.currentPlan?.name) { navigator.navigate(PlansRoute()) }
+            }
             StudioRow(Icons.Outlined.Visibility, stringResource(R.string.studio_studio_preview), null) { navigator.navigate(ProviderRoute(business.id)) }
         }
     }

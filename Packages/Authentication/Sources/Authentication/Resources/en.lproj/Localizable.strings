@@ -44,7 +44,7 @@
 "auth.role.guests.title" = "I'm a wedding guest";
 "auth.role.guests.subtitle" = "Services for guests: makeup, styling and hospitality";
 "auth.role.provider.title" = "I'm a service provider";
-"auth.role.provider.subtitle" = "Join and receive bookings · first 2 months free";
+"auth.role.provider.subtitle" = "Join and receive bookings";
 
 /* Name screen: the number already has the other kind of account. */
 "auth.name.secondAccount.bride" = "This number already has a service provider account. We'll create a separate bride account for booking other providers; your own services can't be booked from it. To open your provider account, go back and choose “I'm a service provider”.";

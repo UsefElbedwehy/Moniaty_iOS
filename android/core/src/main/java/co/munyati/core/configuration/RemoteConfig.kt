@@ -17,6 +17,8 @@ data class RemoteConfig(
     val update: UpdateInfo,
     /** How each platform sells provider plans: "off" (no purchasing in the app) or "tap". Keyed by platform. */
     val planPurchase: Map<String, String> = emptyMap(),
+    /** "Free for all providers" (dashboard). While true the apps show no plans, trials or subscriptions. */
+    val providersFree: Boolean? = null,
 ) {
     data class Branding(
         val appName: String,
@@ -46,6 +48,9 @@ data class RemoteConfig(
     )
 
     fun isFeatureEnabled(key: String): Boolean = featureFlags[key] ?: false
+
+    /** Fail-closed: plans stay hidden unless the config says providers are not free. */
+    val showsPlans: Boolean get() = providersFree == false
 
     /** Fail-closed: a missing or unknown value means no purchasing in the app. */
     fun planPurchaseMode(platform: String): String = if (planPurchase[platform] == "tap") "tap" else "off"

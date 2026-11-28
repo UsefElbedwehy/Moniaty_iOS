@@ -71,6 +71,16 @@ class StudioFeature(
         purchaseEnabled = enabled
     }
 
+    /**
+     * Whether plans exist at all (dashboard "Free for all providers" off). When false the studio shows
+     * no plan card, no plans row and no plans screen. Hidden until set.
+     */
+    internal var showsPlans: () -> Boolean = { false }
+
+    fun setShowsPlans(shows: () -> Boolean) {
+        showsPlans = shows
+    }
+
     @Composable
     fun HomeScreen() = StudioHomeScreen(this)
 

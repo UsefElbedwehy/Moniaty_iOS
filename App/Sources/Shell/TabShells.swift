@@ -190,7 +190,9 @@ struct ProviderShell: View {
                 bookingsPath = NavigationPath([BookingRoute.detail(id: id)])
             case .plans:
                 tab = .home
-                homePath = NavigationPath([StudioRoute.plans])
+                // Free for all providers: there is no plans screen, so the link just opens Home.
+                homePath = environment.remoteConfig.config?.showsPlans == true
+                    ? NavigationPath([StudioRoute.plans]) : NavigationPath()
             case .provider(let id):
                 tab = .home
                 homePath.append(CatalogRoute.provider(id: id))
