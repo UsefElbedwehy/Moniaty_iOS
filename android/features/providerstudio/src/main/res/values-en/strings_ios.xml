@@ -41,7 +41,7 @@
     <string name="studio_insights_title">Insights</string>
     <string name="studio_insights_upsell">More detail (contacts, favorites, the booking funnel, each service) comes with Plus and Diamond.</string>
     <string name="studio_insights_upsell_cta">See plans</string>
-    <string name="studio_limit_photos">You\'ve reached your plan\'s limit (%d photos).</string>
+    <string name="studio_limit_photos">You\'ve reached the limit (%d photos).</string>
     <string name="studio_limit_services">You\'ve reached the limit (%d active services). Pause another service or upgrade your plan.</string>
     <string name="studio_limit_services_off">You\'ve reached the limit (%d active services). Pause another service to add this one.</string>
     <string name="studio_limit_stores">You\'ve reached the limit (%d stores).</string>

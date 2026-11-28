@@ -47,6 +47,8 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               <label>{t("مهلة تأكيد استلام المبلغ", "Time to confirm payment received")}<input name="t_receipt" type="number" min={1} defaultValue={to.receipt_confirmation ?? 48} /></label>
             </div>
             <h2 style={{ margin: 0 }}>{t("الاشتراكات", "Subscriptions")}</h2>
+            <label className="check"><input type="checkbox" name="providers_free" defaultChecked={c.providers_free ?? false} /> {t("مجاني لكل مقدّمات الخدمة", "Free for all providers")}</label>
+            <p className="muted small">{t("عند التفعيل: تظهر كل مقدّمة خدمة معتمدة للعرائس دون فترة مجانية أو باقة، بمزايا باقة الفترة المجانية، ولا تُرسل تذكيرات، ولا تعرض التطبيقات أي باقات أو اشتراكات. عند الإيقاف يعود نظام الفترة المجانية والباقات.", "When on: every approved provider is shown to brides with no trial or plan needed, with the trial plan's features; no reminders are sent and the apps show no plans or subscriptions. When off, the trial and plans come back.")}</p>
             <div className="grid two">
               <label>{t("أيام الفترة المجانية", "Free trial days")}<input name="trial_days" type="number" min={0} defaultValue={c.trial_days ?? 60} /></label>
               <label>{t("مزايا الفترة المجانية", "Trial plan features")}

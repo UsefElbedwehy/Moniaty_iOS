@@ -161,7 +161,12 @@ private fun TabShell(
             is DeepLink.Service -> open(AppTab.Home, ServiceRoute(pending.id))
             is DeepLink.Store -> open(AppTab.Home, StoreRoute(pending.id))
             is DeepLink.Category -> open(AppTab.Home, ServicesRoute(categoryId = pending.id))
-            DeepLink.Plans -> if (role == BookingRole.Provider) open(AppTab.Home, PlansRoute()) else tab = AppTab.Home
+            // Free for all providers: there is no plans screen, so the link just opens Home.
+            DeepLink.Plans -> if (role == BookingRole.Provider && environment.remoteConfig.config?.showsPlans == true) {
+                open(AppTab.Home, PlansRoute())
+            } else {
+                tab = AppTab.Home
+            }
             DeepLink.Notifications -> tab = AppTab.Home
         }
         environment.deepLink.pending = null

@@ -19,6 +19,9 @@ public final class StudioFeature {
     /// Whether providers can buy plans in the app (dashboard setting, read live). When false the
     /// plan screens show status only: no prices, no buy button, no upsell. Off until set.
     var purchaseEnabled: @MainActor () -> Bool = { false }
+    /// Whether plans exist at all (dashboard "Free for all providers" off). When false the studio
+    /// shows no plan card, no plans row and no plans screen. Hidden until set.
+    var showsPlans: @MainActor () -> Bool = { false }
 
     public init(repository: StudioRepository, uploader: MediaUploading, checkout: PlanCheckout) {
         self.store = StudioStore(repository: repository)
@@ -42,6 +45,11 @@ public final class StudioFeature {
     /// Supplies the dashboard's "plan purchase" setting for this platform.
     public func setPurchaseEnabled(_ enabled: @escaping @MainActor () -> Bool) {
         purchaseEnabled = enabled
+    }
+
+    /// Supplies the dashboard's "Free for all providers" setting (inverted).
+    public func setShowsPlans(_ shows: @escaping @MainActor () -> Bool) {
+        showsPlans = shows
     }
 
     /// Adds the working-hours and payout-method rows to the studio home.
@@ -167,7 +175,7 @@ struct StudioHomeScreen: View {
             .accessibilityAddTraits(.isHeader)
         }
         statusCard(business)
-        if let subscription = store.subscription, subscription.entitlement.state != .pending {
+        if feature.showsPlans(), let subscription = store.subscription, subscription.entitlement.state != .pending {
             SubscriptionCard(subscription: subscription, purchaseEnabled: feature.purchaseEnabled())
         }
 
@@ -225,9 +233,11 @@ struct StudioHomeScreen: View {
                     StudioRow(systemImage: "chart.bar", title: StudioL10n.string("studio.insights"),
                               subtitle: StudioL10n.string("studio.insights.subtitle"))
                 }
-                NavigationLink(value: StudioRoute.plans) {
-                    StudioRow(systemImage: "crown", title: StudioL10n.string("studio.plans"),
-                              subtitle: store.subscription?.currentPlan?.name)
+                if feature.showsPlans() {
+                    NavigationLink(value: StudioRoute.plans) {
+                        StudioRow(systemImage: "crown", title: StudioL10n.string("studio.plans"),
+                                  subtitle: store.subscription?.currentPlan?.name)
+                    }
                 }
                 NavigationLink(value: CatalogRoute.provider(id: business.id)) {
                     StudioRow(systemImage: "eye", title: StudioL10n.string("studio.preview"), subtitle: nil)

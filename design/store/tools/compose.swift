@@ -37,7 +37,7 @@ let frames: [Frame] = [
     Frame(shot: "12-provider-bookings", head: ("مقدّمة خدمة؟", "A service provider?"),
           sub: ("استقبلي طلبات الحجز من العرائس", "Receive booking requests from brides")),
     Frame(shot: "08-studio", head: ("اعرضي خدماتك", "Show your services"),
-          sub: ("أول شهرين مجاناً", "First two months free")),
+          sub: ("مجاناً لمقدّمات الخدمة", "Free for service providers")),
     Frame(shot: "15-landing", head: ("ابدئي الآن", "Start now"),
           sub: ("للعروس، للمعازيم، ولمقدّمة الخدمة", "For brides, guests and providers")),
 ]

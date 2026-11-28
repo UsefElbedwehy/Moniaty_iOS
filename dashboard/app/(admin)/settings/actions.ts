@@ -30,6 +30,7 @@ export async function saveSettings(form: FormData) {
   }).filter((m) => ["email", "whatsapp", "phone"].includes(m.kind) && m.value);
   const next: Config = {
     ...c,
+    providers_free: bool(form, "providers_free"),
     trial_days: num(form, "trial_days"),
     trial_plan_id: str(form, "trial_plan_id"),
     // Anything but "tap" means no purchasing in that app (the apps fail closed too).

@@ -73,6 +73,9 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
     /// How each platform sells provider plans: `"off"` (no purchasing in the app) or `"tap"`.
     /// Keyed by platform (`"ios"`, `"android"`). Set from the dashboard (Settings → Subscriptions).
     public let planPurchase: [String: String]?
+    /// "Free for all providers" (dashboard → Settings → Subscriptions). While true the apps show
+    /// no plans, trials or subscriptions at all.
+    public let providersFree: Bool?
 
     public init(
         branding: Branding,
@@ -85,7 +88,8 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
         socialLinks: [String: URL],
         support: SupportInfo,
         update: UpdateInfo,
-        planPurchase: [String: String]? = nil
+        planPurchase: [String: String]? = nil,
+        providersFree: Bool? = nil
     ) {
         self.branding = branding
         self.featureFlags = featureFlags
@@ -98,11 +102,15 @@ public struct RemoteConfig: Codable, Equatable, Sendable {
         self.support = support
         self.update = update
         self.planPurchase = planPurchase
+        self.providersFree = providersFree
     }
 
     public func isFeatureEnabled(_ key: String) -> Bool {
         featureFlags[key] ?? false
     }
+
+    /// Fail-closed: plans stay hidden unless the config says providers are not free.
+    public var showsPlans: Bool { providersFree == false }
 
     /// Fail-closed: a missing or unknown value means no purchasing in the app.
     public func planPurchaseMode(platform: String) -> String {

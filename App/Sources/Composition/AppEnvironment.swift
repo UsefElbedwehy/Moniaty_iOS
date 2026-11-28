@@ -152,8 +152,11 @@ final class AppEnvironment {
         // Dashboard → Settings → "Plan purchase (iOS)". Read live; off until the config says "tap".
         let remoteConfig = self.remoteConfig
         studio.setPurchaseEnabled {
-            remoteConfig.config?.planPurchaseMode(platform: "ios") == "tap"
+            guard let config = remoteConfig.config, config.showsPlans else { return false }
+            return config.planPurchaseMode(platform: "ios") == "tap"
         }
+        // Dashboard → Settings → "Free for all providers": no plans, trials or subscriptions shown.
+        studio.setShowsPlans { remoteConfig.config?.showsPlans ?? false }
         catalog = CatalogFeature(
             repository: catalogRepository,
             context: CatalogContext(citySummary: L10n.string("cities.all")),

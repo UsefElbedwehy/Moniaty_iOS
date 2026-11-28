@@ -41,10 +41,10 @@
     <string name="studio_insights_title">الإحصائيات</string>
     <string name="studio_insights_upsell">تفاصيل أكثر (التواصل، المفضلة، مسار الحجز، كل خدمة) متاحة في باقتي بلس ودايموند.</string>
     <string name="studio_insights_upsell_cta">عرض الباقات</string>
-    <string name="studio_limit_photos">وصلتِ إلى الحد الأقصى للصور في باقتك (%d).</string>
+    <string name="studio_limit_photos">وصلتِ إلى الحد الأقصى للصور (%d).</string>
     <string name="studio_limit_services">وصلتِ إلى الحد الأقصى للخدمات النشطة في باقتك (%d). أوقفي خدمة أخرى أو رقّي باقتك.</string>
-    <string name="studio_limit_services_off">وصلتِ إلى الحد الأقصى للخدمات النشطة في باقتك (%d). أوقفي خدمة أخرى لإضافة هذه.</string>
-    <string name="studio_limit_stores">وصلتِ إلى الحد الأقصى للمتاجر في باقتك (%d).</string>
+    <string name="studio_limit_services_off">وصلتِ إلى الحد الأقصى للخدمات النشطة (%d). أوقفي خدمة أخرى لإضافة هذه.</string>
+    <string name="studio_limit_stores">وصلتِ إلى الحد الأقصى للمتاجر (%d).</string>
     <string name="studio_location_hint">حرّكي الخريطة حتى يقع الدبوس على موقعك.</string>
     <string name="studio_photo_failed">تعذّر رفع بعض الصور. حاولي مرة أخرى.</string>
     <string name="studio_photo_pick">إضافة صور</string>
