@@ -116,7 +116,7 @@ private fun Content(feature: StudioFeature, business: MyBusiness, businessName: 
         }
     }
     StatusCard(business)
-    store.subscription?.takeIf { it.entitlement.state != Entitlement.State.Pending }?.let { SubscriptionCard(it) }
+    store.subscription?.takeIf { it.entitlement.state != Entitlement.State.Pending }?.let { SubscriptionCard(it, feature.purchaseEnabled()) }
 
     val steps = business.setupSteps
     if (steps.any { !it.done }) {

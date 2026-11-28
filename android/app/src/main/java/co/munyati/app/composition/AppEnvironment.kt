@@ -150,6 +150,8 @@ class AppEnvironment(private val context: Context) {
             receiptStorage = MockReceiptStorage()
             accountDeleter = null
         }
+        // Dashboard → Settings → "Plan purchase (Android)". Read live; off until the config says "tap".
+        studio.setPurchaseEnabled { remoteConfig.config?.planPurchaseMode("android") == "tap" }
         catalog = CatalogFeature(
             repository = catalogRepository,
             context = CatalogContext(citySummary = allCitiesLabel()),

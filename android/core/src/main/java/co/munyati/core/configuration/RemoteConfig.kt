@@ -15,6 +15,8 @@ data class RemoteConfig(
     val socialLinks: Map<String, String>,
     val support: SupportInfo,
     val update: UpdateInfo,
+    /** How each platform sells provider plans: "off" (no purchasing in the app) or "tap". Keyed by platform. */
+    val planPurchase: Map<String, String> = emptyMap(),
 ) {
     data class Branding(
         val appName: String,
@@ -44,6 +46,9 @@ data class RemoteConfig(
     )
 
     fun isFeatureEnabled(key: String): Boolean = featureFlags[key] ?: false
+
+    /** Fail-closed: a missing or unknown value means no purchasing in the app. */
+    fun planPurchaseMode(platform: String): String = if (planPurchase[platform] == "tap") "tap" else "off"
 }
 
 /**

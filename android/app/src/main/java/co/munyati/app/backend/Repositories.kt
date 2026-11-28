@@ -168,6 +168,7 @@ data class RemoteConfigDto(
     val socialLinks: Map<String, String> = emptyMap(),
     val support: Support = Support(),
     val update: Update? = null,
+    val planPurchase: Map<String, String> = emptyMap(),
 ) {
     @Serializable
     data class Branding(
@@ -218,5 +219,6 @@ data class RemoteConfigDto(
             update?.forceUpdate ?: false,
             update?.playStoreUrl ?: update?.storeUrl,
         ),
+        planPurchase = planPurchase,
     )
 }

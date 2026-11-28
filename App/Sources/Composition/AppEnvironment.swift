@@ -149,6 +149,11 @@ final class AppEnvironment {
             analytics = .disabled
             performDeleteAccount = nil
         }
+        // Dashboard → Settings → "Plan purchase (iOS)". Read live; off until the config says "tap".
+        let remoteConfig = self.remoteConfig
+        studio.setPurchaseEnabled {
+            remoteConfig.config?.planPurchaseMode(platform: "ios") == "tap"
+        }
         catalog = CatalogFeature(
             repository: catalogRepository,
             context: CatalogContext(citySummary: L10n.string("cities.all")),

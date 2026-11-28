@@ -43,6 +43,7 @@
     <string name="studio_insights_upsell_cta">See plans</string>
     <string name="studio_limit_photos">You\'ve reached your plan\'s limit (%d photos).</string>
     <string name="studio_limit_services">You\'ve reached the limit (%d active services). Pause another service or upgrade your plan.</string>
+    <string name="studio_limit_services_off">You\'ve reached the limit (%d active services). Pause another service to add this one.</string>
     <string name="studio_limit_stores">You\'ve reached the limit (%d stores).</string>
     <string name="studio_location_hint">Move the map until the pin sits on your location.</string>
     <string name="studio_photo_failed">Some photos couldn\'t be uploaded. Please try again.</string>
@@ -52,6 +53,7 @@
     <string name="studio_plan_card_choose">Choose your plan</string>
     <string name="studio_plan_card_expired">Your services are hidden</string>
     <string name="studio_plan_card_expired_message">Your period ended. Your services are saved and come back as soon as you subscribe.</string>
+    <string name="studio_plan_card_expired_message_off">Your period ended. Your services are saved and hidden from brides for now.</string>
     <string name="studio_plan_card_next">Then: %1$s from %2$s</string>
     <string name="studio_plan_card_renew">Renew</string>
     <string name="studio_plan_card_subscribed">Your plan</string>
@@ -67,6 +69,7 @@
     <string name="studio_plans_error_plan_unavailable">This plan isn\'t available right now.</string>
     <string name="studio_plans_error_too_many_attempts">Too many attempts. Please try again shortly.</string>
     <string name="studio_plans_headline">Choose your plan</string>
+    <string name="studio_plans_headline_off">Your plan</string>
     <string name="studio_plans_payment_captured">Paid</string>
     <string name="studio_plans_payment_failed">Failed</string>
     <string name="studio_plans_payment_initiated">Not completed</string>
@@ -80,6 +83,7 @@
     <string name="studio_plans_result_failed">The payment didn\'t go through. Please try again.</string>
     <string name="studio_plans_result_review">We received the payment and the Munyati team will review it shortly.</string>
     <string name="studio_plans_sub_expired">Subscribe to show your services to brides again.</string>
+    <string name="studio_plans_sub_expired_off">Your period ended. Your services are saved.</string>
     <string name="studio_plans_sub_pending">Your 2-month free trial starts as soon as an admin approves your account.</string>
     <string name="studio_plans_sub_subscribed">You\'re on %1$s until %2$s.</string>
     <string name="studio_plans_sub_trial">You\'re on the free trial until %s. If you subscribe now, your plan starts when it ends.</string>

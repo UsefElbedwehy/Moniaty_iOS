@@ -313,7 +313,10 @@ internal fun ServiceEditScreen(feature: StudioFeature, serviceId: String?) {
             try {
                 when (val result = store.repository.saveService(draft)) {
                     is SaveResult.Saved -> { store.reload(); navigator.back() }
-                    is SaveResult.LimitReached -> navigator.navigate(PlansRoute(context.getString(R.string.studio_limit_services, result.max)))
+                    // With in-app purchasing off there's nothing to buy: say the limit only.
+                    is SaveResult.LimitReached ->
+                        if (feature.purchaseEnabled()) navigator.navigate(PlansRoute(context.getString(R.string.studio_limit_services, result.max)))
+                        else message = context.getString(R.string.studio_limit_services_off, result.max)
                     SaveResult.InvalidMedia -> message = context.getString(R.string.studio_save_invalidMedia)
                 }
             } catch (e: CancellationException) {
@@ -476,7 +479,9 @@ internal fun StoreEditScreen(feature: StudioFeature, storeId: String?) {
             try {
                 when (val result = store.repository.saveStore(draft)) {
                     is SaveResult.Saved -> { store.reload(); navigator.back() }
-                    is SaveResult.LimitReached -> navigator.navigate(PlansRoute(context.getString(R.string.studio_limit_stores, result.max)))
+                    is SaveResult.LimitReached ->
+                        if (feature.purchaseEnabled()) navigator.navigate(PlansRoute(context.getString(R.string.studio_limit_stores, result.max)))
+                        else message = context.getString(R.string.studio_limit_stores, result.max)
                     SaveResult.InvalidMedia -> message = saveFailed
                 }
             } catch (e: CancellationException) {

@@ -61,6 +61,16 @@ class StudioFeature(
         settingsRoute = route
     }
 
+    /**
+     * Whether providers can buy plans in the app (dashboard setting, read live). When false the plan
+     * screens show status only: no prices, no buy button, no upsell. Off until set.
+     */
+    internal var purchaseEnabled: () -> Boolean = { false }
+
+    fun setPurchaseEnabled(enabled: () -> Boolean) {
+        purchaseEnabled = enabled
+    }
+
     @Composable
     fun HomeScreen() = StudioHomeScreen(this)
 

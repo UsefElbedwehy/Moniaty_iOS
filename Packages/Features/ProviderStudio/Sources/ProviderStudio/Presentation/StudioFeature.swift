@@ -16,6 +16,9 @@ public final class StudioFeature {
     let checkout: PlanCheckout
     /// Booking settings screens, supplied by the App from the Booking feature (Phase 3).
     var settingsDestination: ((StudioSettingsLink) -> AnyView)?
+    /// Whether providers can buy plans in the app (dashboard setting, read live). When false the
+    /// plan screens show status only: no prices, no buy button, no upsell. Off until set.
+    var purchaseEnabled: @MainActor () -> Bool = { false }
 
     public init(repository: StudioRepository, uploader: MediaUploading, checkout: PlanCheckout) {
         self.store = StudioStore(repository: repository)
@@ -34,6 +37,11 @@ public final class StudioFeature {
         case .plans: PlansScreen(feature: self, reason: nil)
         case .insights: InsightsScreen(feature: self)
         }
+    }
+
+    /// Supplies the dashboard's "plan purchase" setting for this platform.
+    public func setPurchaseEnabled(_ enabled: @escaping @MainActor () -> Bool) {
+        purchaseEnabled = enabled
     }
 
     /// Adds the working-hours and payout-method rows to the studio home.
@@ -160,7 +168,7 @@ struct StudioHomeScreen: View {
         }
         statusCard(business)
         if let subscription = store.subscription, subscription.entitlement.state != .pending {
-            SubscriptionCard(subscription: subscription)
+            SubscriptionCard(subscription: subscription, purchaseEnabled: feature.purchaseEnabled())
         }
 
         let steps = business.setupSteps
