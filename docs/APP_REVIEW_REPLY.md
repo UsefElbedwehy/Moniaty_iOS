@@ -2,7 +2,7 @@
 
 Paste the block below into **App Store Connect → the version → App Review Information → Notes**
 (limit 4,000 characters). Upload the screen recording in **Attachment** in the same section.
-Replace [CODE] with the 6-digit demo code (Supabase secret DEV_OTP_CODE) and fill in the company first.
+Replace [CODE] with the 6-digit demo code (Supabase secret DEV_OTP_CODE) before pasting.
 
 Demo numbers (Supabase secret DEV_PHONES): **+966500000103** bride, **+966500000105** approved
 provider, **+966500000101** new provider. Keep 101 unused until Apple has reviewed, so it still
@@ -48,6 +48,6 @@ No payment processor is used by the app, and no AI services.
 The service operates in Saudi Arabia (currently Dammam, Khobar and Qatif) and sign-up accepts Saudi mobile numbers only. The demo numbers above work from any country. Features and content are otherwise the same everywhere.
 
 6. REGULATION
-Munyati is not in a regulated industry and contains no third-party protected material. It does not provide the wedding services itself; providers are independent and are reviewed by our team before listing. [Company: NAME, Commercial Registration No. XXXXXXXX.]
+Munyati is not in a regulated industry and contains no third-party protected material. It does not provide the wedding services itself; providers are independent and are reviewed by our team before listing. The app is published by an individual developer, not a company.
 
 Contact: contact@munyati.co
