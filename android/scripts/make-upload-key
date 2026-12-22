@@ -1,0 +1,29 @@
+#!/bin/zsh
+# Creates the Google Play UPLOAD key and android/keystore.properties.
+# Run once, by the owner (the password is typed here and never shown):
+#     android/scripts/make-upload-key
+# Then BACK UP both files somewhere other than this Mac (password manager or
+# an encrypted drive):  android/munyati-upload.jks  +  android/keystore.properties
+# Losing them means asking Google support to reset the upload key.
+set -euo pipefail
+cd "${0:A:h}/.."
+KS=munyati-upload.jks
+ALIAS=upload
+if [[ -e $KS || -e keystore.properties ]]; then
+  echo "android/$KS or android/keystore.properties already exists — not overwriting." >&2
+  exit 1
+fi
+read -rs "PW?Choose a password for the upload key (8+ characters): "; echo
+read -rs "PW2?Type it again: "; echo
+[[ $PW == "$PW2" ]] || { echo "The two passwords differ." >&2; exit 1; }
+(( ${#PW} >= 8 )) || { echo "Use at least 8 characters." >&2; exit 1; }
+keytool -genkeypair -v -keystore $KS -alias $ALIAS -keyalg RSA -keysize 4096 -validity 10950 \
+  -storepass "$PW" -keypass "$PW" -dname "CN=Munyati, O=Munyati, C=SA" >/dev/null 2>&1
+umask 077
+printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PWD/$KS" "$PW" $ALIAS "$PW" > keystore.properties
+chmod 600 $KS keystore.properties
+echo "Created android/$KS and android/keystore.properties (both git-ignored)."
+echo "Upload key fingerprints (for Google Cloud → Android OAuth client):"
+keytool -list -v -keystore $KS -alias $ALIAS -storepass "$PW" | grep -E "SHA1:|SHA256:"
+echo
+echo "Now back up BOTH files somewhere safe."
