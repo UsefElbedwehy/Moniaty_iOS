@@ -40,7 +40,7 @@ android {
         applicationId = "co.munyati.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 1
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
         versionName = "1.0"
         buildConfigField("String", "SUPABASE_URL", "\"${backend.getProperty("SUPABASE_URL", "")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${backend.getProperty("SUPABASE_ANON_KEY", "")}\"")
