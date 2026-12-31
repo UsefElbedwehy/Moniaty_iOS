@@ -1,3 +1,4 @@
+@file:Suppress("BidiSpoofing") // intentional: left-to-right isolates for numbers inside Arabic text
 package co.munyati.authentication.presentation
 
 import androidx.compose.runtime.Composable

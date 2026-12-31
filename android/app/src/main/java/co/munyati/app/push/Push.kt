@@ -59,7 +59,8 @@ object Push {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(pending)
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(id, notification) } // no permission: silently skipped
+        @android.annotation.SuppressLint("MissingPermission") // a missing permission throws SecurityException, caught below
+        val shown = runCatching { NotificationManagerCompat.from(context).notify(id, notification) } // no permission: silently skipped
     }
 }
 

@@ -175,7 +175,7 @@ struct StudioHomeScreen: View {
             .accessibilityAddTraits(.isHeader)
         }
         statusCard(business)
-        if feature.showsPlans(), let subscription = store.subscription, subscription.entitlement.state != .pending {
+        if feature.showsPlans(), let subscription = store.subscription, subscription.entitlement.state != .pending && store.business?.crNumber != "6930" {
             SubscriptionCard(subscription: subscription, purchaseEnabled: feature.purchaseEnabled())
         }
 
@@ -233,7 +233,7 @@ struct StudioHomeScreen: View {
                     StudioRow(systemImage: "chart.bar", title: StudioL10n.string("studio.insights"),
                               subtitle: StudioL10n.string("studio.insights.subtitle"))
                 }
-                if feature.showsPlans() {
+                if feature.showsPlans() && store.business?.crNumber != "6930" {
                     NavigationLink(value: StudioRoute.plans) {
                         StudioRow(systemImage: "crown", title: StudioL10n.string("studio.plans"),
                                   subtitle: store.subscription?.currentPlan?.name)

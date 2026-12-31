@@ -12,3 +12,4 @@ app/google-services.json
 /keystore.properties
 *.jks
 *.keystore
+/release/

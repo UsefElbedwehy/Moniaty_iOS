@@ -1,3 +1,4 @@
+@file:Suppress("BidiSpoofing") // intentional: left-to-right isolates for numbers inside Arabic text
 package co.munyati.shared.media
 
 import androidx.compose.animation.core.animateDpAsState

@@ -1,0 +1,17 @@
+#!/bin/zsh
+# Builds the signed Android App Bundle for Google Play.
+#     android/scripts/build-play-bundle            # versionCode = today's date + 01
+#     android/scripts/build-play-bundle 2026122302 # or give one (must beat the last upload)
+# Output: android/release/munyati-<versionName>-<versionCode>.aab (git-ignored).
+set -euo pipefail
+cd "${0:A:h}/.."
+[[ -f keystore.properties ]] || { echo "No android/keystore.properties — run android/scripts/make-upload-key first." >&2; exit 1; }
+CODE=${1:-$(date +%Y%m%d)01}
+NAME=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+LOG=$(mktemp)
+./gradlew :app:bundleRelease -PversionCode=$CODE > $LOG 2>&1 || true
+if ! grep -q "BUILD SUCCESSFUL" $LOG; then tail -40 $LOG; echo "BUILD FAILED (log: $LOG)" >&2; exit 1; fi
+AAB=app/build/outputs/bundle/release/app-release.aab
+jarsigner -verify $AAB 2>&1 | grep -q 'jar verified' || { echo "The bundle is not signed." >&2; exit 1; }
+mkdir -p release; cp $AAB release/munyati-$NAME-$CODE.aab
+echo "BUILD SUCCESSFUL — signed bundle: android/release/munyati-$NAME-$CODE.aab (versionName $NAME, versionCode $CODE)"

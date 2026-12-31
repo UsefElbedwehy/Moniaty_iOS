@@ -64,7 +64,7 @@ fun MyLocationButton(state: MyLocationState, modifier: Modifier = Modifier, onLo
             if (state.granted) {
                 lastKnownLocation(context)?.let { onLocation(it.latitude, it.longitude) }
             } else {
-                request.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                request.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION))
             }
         },
         modifier = modifier.size(44.dp).shadow(3.dp, CircleShape).clip(CircleShape)
@@ -75,7 +75,7 @@ fun MyLocationButton(state: MyLocationState, modifier: Modifier = Modifier, onLo
 }
 
 fun hasLocationPermission(context: Context): Boolean =
-    listOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION).any {
+    listOf(Manifest.permission.ACCESS_COARSE_LOCATION).any {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
     }
 
@@ -85,6 +85,7 @@ fun lastKnownLocation(context: Context): Location? {
     if (!hasLocationPermission(context)) return null
     val manager = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
     return runCatching {
-        manager.getProviders(true).mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
+        // With approximate permission only, the GPS provider throws; skip it and use the others.
+        manager.getProviders(true).mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
     }.getOrNull()
 }

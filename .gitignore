@@ -89,3 +89,6 @@ App/Resources/GoogleService-Info.plist
 
 # TestFlight archives (scripts/testflight.sh)
 /build/
+
+# Wrangler local cache
+.wrangler/
