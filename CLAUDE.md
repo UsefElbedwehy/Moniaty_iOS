@@ -63,6 +63,15 @@ upload the receipt. Repo name is `Moniaty_iOS`, but the brand is **Munyati / م�
 - Backend: RLS on every table, client writes only through RPCs, void RPCs return `jsonb`,
   admin checks via `has_admin_permission()`, admin tables audited. Migrations are additive.
 - Phone numbers: Saudi mobiles only (`+9665XXXXXXXX`).
+- SMS (OTP + booking events) goes through `supabase/functions/_shared/sms.ts`. The `SMS_PROVIDER`
+  secret picks `oursms` (default, the long-term provider) or `twilio` (stopgap while the OurSMS
+  account isn't ready). Status on 2026-12-31: the client's Twilio Account SID and API key + secret
+  are verified, but Twilio refuses to send until the account's **Trust Hub KYC (Primary Customer
+  Profile)** is approved, and no sender (Twilio number or `MG…` Messaging Service) exists yet.
+  Credentials live only in `supabase/secrets.env` (gitignored); test them with read-only API calls
+  that print status codes, never the values.
+- Secrets: never paste keys in chat. The Supabase project is `kjibwspziclotvynrjub`; the Supabase
+  CLI/MCP must be logged in as the Munyati owner account to set secrets or deploy functions.
 
 ## Working in the cloud sandbox
 - There is no Swift/Xcode toolchain on Linux: Swift code cannot be compiled here. Keep changes
