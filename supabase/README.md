@@ -15,14 +15,14 @@ Postgres schema, security rules and edge functions for the Munyati app. Region: 
 | `migrations/20261014000000_trust.sql` | Phase 5: two-way reviews (server-side name masking, pre-moderation, banned words, ratings on cards), reports, blocks (hide each other everywhere and prevent bookings), support tickets, admin moderation RPCs |
 | `migrations/20261015000000_admin.sql` | Phase 6: admin RPCs for the dashboard (provider review, service takedown, disputes, stats, analytics, push campaigns, team) |
 | `migrations/20261010000100_reference_data.sql` | Admin roles, launch cities (Dammam, Khobar, Qatif), 25 categories (14 active), default app config, placeholder CMS pages |
-| `functions/send-otp` | Sends the login code by OurSMS. Saudi mobiles only; limits enforced atomically in SQL |
+| `functions/send-otp` | Sends the login code by OurSMS (or Twilio, see `SMS_PROVIDER`). Saudi mobiles only; limits enforced atomically in SQL |
 | `functions/verify-otp` | Checks the code, creates the account (with role) or signs in, returns a session |
 | `functions/send-push` | Database webhook on `notifications` insert → FCM push with a deep link |
 | `functions/delete-account` | In-app account deletion |
 | `functions/send-sms` | Database webhook on `sms_outbox` insert → transactional SMS (booking events) |
 | `functions/tap-checkout` | Starts a plan payment (Tap hosted page, amount from the plan) and reports a payment's status, settling it with Tap if still open |
 | `functions/tap-webhook` | Tap's server notification (POST) and browser return page (GET → `munyati://pay-return`). Always re-fetches the charge from Tap |
-| `functions/_shared` | HTTP, phone, OTP, OurSMS and Tap helpers |
+| `functions/_shared` | HTTP, phone, OTP, SMS (OurSMS / Twilio) and Tap helpers |
 
 ## First-time setup (once)
 
@@ -41,6 +41,9 @@ Postgres schema, security rules and edge functions for the Munyati app. Region: 
    |---|---|---|
    | `OTP_HASH_SECRET` | send-otp, verify-otp | Long random string |
    | `PASSWORD_SECRET` | verify-otp | Long random string, never change after launch |
+   | `SMS_PROVIDER` | send-otp, send-sms | `oursms` (default) or `twilio`. Twilio is a stopgap until the OurSMS account is ready |
+   | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | send-otp, send-sms | Only when `SMS_PROVIDER=twilio`. An API key works instead of the token: `TWILIO_API_KEY_SID` + `TWILIO_API_KEY_SECRET` |
+   | `TWILIO_MESSAGING_SERVICE_SID` or `TWILIO_FROM` | send-otp, send-sms | Only when `SMS_PROVIDER=twilio`. `TWILIO_FROM` is a registered alphanumeric sender (e.g. `Munyati`) or a Twilio number. Enable Saudi Arabia in Twilio's SMS Geo Permissions |
    | `OURSMS_API_KEY` | send-otp | From the OurSMS dashboard |
    | `OURSMS_SENDER` | send-otp | Approved transactional sender, e.g. `Munyati` |
    | `OURSMS_SENDER_AD` | marketing (later) | Approved promotional sender, e.g. `Munyati-AD` |

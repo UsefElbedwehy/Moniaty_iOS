@@ -1,7 +1,7 @@
-// send-otp: issues a 6-digit login code by SMS (OurSMS).
+// send-otp: issues a 6-digit login code by SMS (OurSMS, or Twilio while SMS_PROVIDER=twilio).
 // Rate limits (cooldown, per-phone hourly/daily caps, per-IP cap, global breaker) are enforced
 // atomically inside the `otp_issue` SQL function, so parallel requests cannot race past them.
-// Secrets: OTP_HASH_SECRET, OURSMS_API_KEY, OURSMS_SENDER, (optional) DEV_PHONES + DEV_OTP_CODE.
+// Secrets: OTP_HASH_SECRET, the SMS provider's secrets (see _shared/sms.ts), (optional) DEV_PHONES + DEV_OTP_CODE.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp, json, corsHeaders, requireEnv } from "../_shared/http.ts";
 import { normalizeSaudiMobile } from "../_shared/phone.ts";

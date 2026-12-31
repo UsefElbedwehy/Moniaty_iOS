@@ -1,8 +1,9 @@
 // send-sms: Database Webhook on INSERT into `public.sms_outbox` → one transactional SMS by
-// OurSMS (booking approved, receipt uploaded, payment confirmed, reminders…). Which events send
-// SMS is controlled from the dashboard (`app_config.sms_events`); the queueing happens in SQL.
+// OurSMS or Twilio, per SMS_PROVIDER (booking approved, receipt uploaded, payment confirmed,
+// reminders…). Which events send SMS is controlled from the dashboard (`app_config.sms_events`);
+// the queueing happens in SQL.
 // Secrets: SMS_WEBHOOK_SECRET (also set as the webhook's x-webhook-secret header),
-// OURSMS_API_KEY, OURSMS_SENDER.
+// and the SMS provider's secrets (see _shared/sms.ts).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { json, requireEnv } from "../_shared/http.ts";
 import { sendSms } from "../_shared/sms.ts";
