@@ -72,3 +72,15 @@ upload the receipt. Repo name is `Moniaty_iOS`, but the brand is **Munyati / م�
   in `supabase/README.md`.
 - Edge functions can be type-checked with Deno from npm (`npm i deno`), then `deno check`.
 - Develop on the session's `claude/*` branch; never push to `main` without being asked.
+
+## Android on Google Play (2026-12-31)
+- Play app «منيتي - Munyati», `co.munyati.app`, created 2026-12-23 under "Youssef Elbedwehy" (ID `7410621128839972837`). Closed test "Alpha" with the
+  Google Group `pro-tssters-group@googlegroups.com`, 178 countries, release `1.0 (2026122201)`, sent for review 2026-12-23.
+- v1 ships WITHOUT the Explore map (no Maps key: enabling Maps SDK needs billing in Google Cloud `moniaty-13630`, owner decision)
+  and with provider plans hidden by the dashboard switch (`showsPlans` is fail-closed).
+- Firebase project `moniaty-13630` (open it as `elbedwehyy@gmail.com`, `/u/1/`); Android app `co.munyati.app` registered there.
+- Keys (Mac only, owner backs up): `android/munyati-upload.jks`, `android/keystore.properties`, `android/app/google-services.json`.
+  Build with `android/scripts/build-play-bundle` (versionCode defaults to today's date + 01; raise it for each upload).
+- After approval: add Play's signing SHA-256s to `website/.well-known/assetlinks.json` and the SHA-1s to the Maps key if one is created.
+- Reviewer logins (Play "Sign-in details") are the demo numbers in `docs/APP_REVIEW_REPLY.md` with the demo OTP; the owner typed the code.
+
